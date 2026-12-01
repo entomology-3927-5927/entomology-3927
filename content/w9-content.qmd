@@ -207,7 +207,9 @@ Here's the stuff inside the mutate call pulled out to identify the repeating par
 ```
 
 Each line here is *constant*, what varies is the variable (haha) that we are rescaling. Excellent!
-```{r eval=FALSE, message=FALSE}
+```{r eval=FALSE, message=FALSE, error=TRUE}
+#| error: true
+#| eval: false
 (█ - min(█, na.rm = TRUE)) / (max(█, na.rm = TRUE) - min(█, na.rm = TRUE))
 ```
 

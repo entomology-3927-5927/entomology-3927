@@ -1,0 +1,46 @@
+---
+title: "Week 11"
+subtitle: "Online Data Repos and Data APIs"
+author: Jeremy Hemberger
+date: last-modified
+date-format: long
+format:
+  html:
+    theme: ../styles.scss
+---
+
+:::: content-callout1
+## Readings
+
+-   {{< fa file-code >}} [R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data](https://r4ds.hadley.nz/rectangling.html)
+-   {{< fa file-code >}} [R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping](https://r4ds.hadley.nz/webscraping.html)
+
+### Online/optional extras
+
+-   {{< fa file-code >}} [Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops](https://rstudio-education.github.io/hopr/loops.html)
+-   {{< fa file-code >}} [Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed](https://rstudio-education.github.io/hopr/speed.html)
+
+## Questions/topics we'll address this week
+
+1.  What are functions and why, when, and where should we use them?
+2.  What is the difference between a function and iteration in coding?
+3.  What are best practices for multi-file workflows?
+
+## Slides
+
+[{{< fa up-right-from-square >}} Open slides in full screen mode](slides/w8-slides.html){.btn .btn-primary role="button"} [{{< fa file-pdf >}} Download slides as a PDF](slides/w8-slides.html?print-pdf){.btn .btn-primary role="button"}
+
+<iframe src="slides/w8-slides.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;">
+
+</iframe>
+
+::: callout-tip
+**Tip**: If you type <kbd>?</kbd> (or <kbd>shift</kbd> + <kbd>/</kbd>) while going through the slides, you can see a list of special slide-specific commands.
+:::
+::::
+
+</br>
+
+```{r include=FALSE}
+library(tidyverse)
+```
