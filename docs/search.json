@@ -276,6 +276,54 @@
     ]
   },
   {
+    "objectID": "workshop/w11-workshop.html",
+    "href": "workshop/w11-workshop.html",
+    "title": "Workshop 11: Online Data Repos and Data APIs",
+    "section": "",
+    "text": "Due date for workshop materials\nYou will need to commit and push your workshop files and create your peer review issue and tag your reviewer by 23:59 Tuesday, December 8th so that your peer reviewer has two full days to review your code and respond. The issue should have the peer reviewer response by Friday, December 11th at 12:00.",
+    "crumbs": [
+      "Workshops",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "workshop/w11-workshop.html#frontmatter",
+    "href": "workshop/w11-workshop.html#frontmatter",
+    "title": "Workshop 11: Online Data Repos and Data APIs",
+    "section": "",
+    "text": "Due date for workshop materials\nYou will need to commit and push your workshop files and create your peer review issue and tag your reviewer by 23:59 Tuesday, December 8th so that your peer reviewer has two full days to review your code and respond. The issue should have the peer reviewer response by Friday, December 11th at 12:00.",
+    "crumbs": [
+      "Workshops",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "workshop/w11-workshop.html#packages-well-need-for-today",
+    "href": "workshop/w11-workshop.html#packages-well-need-for-today",
+    "title": "Workshop 11: Online Data Repos and Data APIs",
+    "section": "📦 Packages we’ll need for today",
+    "text": "📦 Packages we’ll need for today\nBe sure to install these packages (install.packages()) if you don’t already have them.\n\nlibrary(tidyverse)\nlibrary(janitor)\nlibrary(rgbif)\nlibrary(rnaturalearth)",
+    "crumbs": [
+      "Workshops",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "workshop/w11-workshop.html#the-task-for-today",
+    "href": "workshop/w11-workshop.html#the-task-for-today",
+    "title": "Workshop 11: Online Data Repos and Data APIs",
+    "section": "The task for today",
+    "text": "The task for today\nToday, we have two exercises to do. The first is a more structured task of acccessing occurrence records in GBIF doing some basic plotting and data summarizations. The second is an open-ended exercise where you can pick any of the data API packages disucssed/presented in the content for this week and work to generate a small example dataset.\n\nTask 1: GBIF records\nChoose your favorite North American species (could be plant, animal, fungi, etc.) and use GBIF to retrieve occurrence records, summarize the data, and build a map.\nRequired tasks:\n\nLook up your species in the GBIF taxonomic backbone.\nRetrieve up to 10,000 occurrence records with geographic coordinates.\nSummarize records by year and month. Visualize this with a plot(s).\nIdentify the five states with the most records.\nCreate a map showing the geographic distribution of records (see code from example for help)\nWrite 2–3 sentences describing the patterns you observe.\n\n\n\nTask 2: Explore a data API package\nChoose any of the data packages that we mentioned during the lecture (Except those for which we’ve already seen examples) and explore it! Read the documentation, and do your best to generate a small research dataset. Write up what the dataset is in 4-5 sentences and suggest some possible research questions that could be addressed using these data.\n\n\n\n\n\n\nImportant\n\n\n\nKeep in mind that you may be downloading a lot of data here, and that you shouldn’t be trying to track or push these data using Git or GitHub (you’ll get an error with files above a certain size). Use your .gitignore to ensure any downloaded datasets in your data folders aren’t tracked.",
+    "crumbs": [
+      "Workshops",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
     "objectID": "workshop/w1-workshop.html",
     "href": "workshop/w1-workshop.html",
     "title": "Workshop 1: Intro to R, Project Organization, and the DevEnv",
@@ -304,7 +352,7 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "Below, you’ll find the schedule to all of the topics and material that we’ll cover this semester. A few notes on the important links (Content, Lab, and Example) are included below. Each week only contains a single link for each category: this is intentional! The material is all organized/compiled by week, rather than by day, even if we cover multiple topics over the course of a week.\n\n\n\nContent (): Here you’ll find the readings, lecture slides, and all other material that supports the lecture components of the course.\nLab (): This page contains the instructions, data, and other material for the 13 labs where we’ll explore examples of topics using real data.\nExample (): This page will contain worked-examples of the various topics that we’ll cover over the course of the semester.\n\n\n\nModule 1: Thinking Like a Data Scientist\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 1\n\n\n9/18/26\n\n\nOrientation & What is Data Science in Biology?\n\n\n\n\n\n\n\n\n\n\nWeek 2\n\n\n9/25/26\n\n\nProject Organization & Reproducibility\n\n\n\n\n\n\n\n\n\n\n\n\nModule 2: Version Control & Open Science\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 3\n\n\n10/2/26\n\n\nGit Fundamentals\n\n\n\n\n\n\n\n\n\n\nWeek 4\n\n\n10/9/26\n\n\nGitHub Collaboration\n\n\n\n\n\n\n\n\n\n\n\n\nModule 3: R for Data Handling & Exploration\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 5\n\n\n10/23/26\n\n\nData Wrangling I\n\n\n\n\n\n\n\n\n\n\nWeek 6\n\n\n10/30/26\n\n\nData Wrangling II\n\n\n\n\n\n\n\n\n\n\nWeek 7\n\n\n11/6/26\n\n\nData Visualization\n\n\n\n\n\n\n\n\n\n\nWeek 8\n\n\n11/13/26\n\n\nEDA & Data Visualization II\n\n\n\n\n\n\n\n\n\n\n\n\nModule 4: Automation, Functions, & Scaling Up\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 9\n\n\n11/20/26\n\n\nFunctions and Automation\n\n\n\n\n\n\n\n\n\n\nWeek 10\n\n\n11/20/26\n\n\nMulti-file Workflows\n\n\n\n\n\n\n\n\n\n\n\n\nModule 5: Data Management & Databases\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 11\n\n\n12/11/26\n\n\nData Management & Metadata\n\n\n\n\n\n\n\n\n\n\nWeek 12\n\n\n12/18/26\n\n\nDatabases & Online Data Repositories"
+    "text": "Below, you’ll find the schedule to all of the topics and material that we’ll cover this semester. A few notes on the important links (Content, Lab, and Example) are included below. Each week only contains a single link for each category: this is intentional! The material is all organized/compiled by week, rather than by day, even if we cover multiple topics over the course of a week.\n\n\n\nContent (): Here you’ll find the readings, lecture slides, and all other material that supports the lecture components of the course.\nLab (): This page contains the instructions, data, and other material for the 13 labs where we’ll explore examples of topics using real data.\nExample (): This page will contain worked-examples of the various topics that we’ll cover over the course of the semester.\n\n\n\nModule 1: Thinking Like a Data Scientist\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 1\n\n\n9/18/26\n\n\nOrientation & What is Data Science in Biology?\n\n\n\n\n\n\n\n\n\n\nWeek 2\n\n\n9/25/26\n\n\nProject Organization & Reproducibility\n\n\n\n\n\n\n\n\n\n\n\n\nModule 2: Version Control & Open Science\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 3\n\n\n10/2/26\n\n\nGit Fundamentals\n\n\n\n\n\n\n\n\n\n\nWeek 4\n\n\n10/9/26\n\n\nGitHub Collaboration\n\n\n\n\n\n\n\n\n\n\n\n\nModule 3: R for Data Handling & Exploration\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 5\n\n\n10/23/26\n\n\nData Wrangling I\n\n\n\n\n\n\n\n\n\n\nWeek 6\n\n\n10/30/26\n\n\nData Wrangling II\n\n\n\n\n\n\n\n\n\n\nWeek 7\n\n\n11/6/26\n\n\nData Visualization\n\n\n\n\n\n\n\n\n\n\nWeek 8\n\n\n11/13/26\n\n\nEDA & Data Visualization II\n\n\n\n\n\n\n\n\n\n\n\n\nModule 4: Automation, Functions, & Scaling Up\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 9\n\n\n11/20/26\n\n\nFunctions and Automation\n\n\n\n\n\n\n\n\n\n\nWeek 10\n\n\n11/20/26\n\n\nMulti-file Workflows\n\n\n\n\n\n\n\n\n\n\n\n\nModule 5: Data Management & Databases\n\n\n\n\nWeek\n\n\nDate\n\n\nTopic\n\n\nContent\n\n\nWorkshop\n\n\n\n\n\n\nWeek 11\n\n\n12/4/26\n\n\nDatabases & Online Data Repositories\n\n\n\n\n\n\n\n\n\n\nWeek 12\n\n\n12/11/26\n\n\nData Management & Metadata"
   },
   {
     "objectID": "index.html",
@@ -694,7 +742,7 @@
     "href": "content/w2-content.html#tour-de-objects",
     "title": "Week 2",
     "section": "Tour de Objects 🚴 🚴 🚴💨",
-    "text": "Tour de Objects 🚴 🚴 🚴💨\nAs we discussed last week, programming in R is all about creating, maniupulating, and operating on objects.\n\nThe atomic data types\nR has 6 basic (“atomic”) vector types, but 4 are most commonly used:\n\n\n\n\n\n\n\n\nType\nDescription\nExamples\n\n\n\n\nLogical\nBoolean values (TRUE / FALSE)\nTRUE, FALSE, T, F\n\n\nNumeric (Double)\nReal numbers (default numeric type)\n3.14, 42.0\n\n\nNumeric (Integer)\nWhole numbers (designated with L)\n42L\n\n\nCharacter\nText strings\n\"hello\", \"camera trap\"\n\n\nComplex / Raw\nImaginary numbers or raw bytes (rare)\n1 + 4i, charToRaw(\"A\")\n\n\n\n\n\n\n\n\n\nTipType Checking\n\n\n\nUse typeof() to check an object’s underlying storage type, and is.* functions (e.g., is.numeric(), is.character()) to test for specific types.\n\n\n\n# Create atomic variables\nmy_numeric   &lt;- 42.5\nmy_integer   &lt;- 42L\nmy_character &lt;- \"iBUG Lab\"\nmy_logical   &lt;- TRUE\n\n# Check types\ntypeof(my_numeric)\n\n[1] \"double\"\n\ntypeof(my_integer)\n\n[1] \"integer\"\n\nis.numeric(my_character)\n\n[1] FALSE\n\n\n\n\n\n\n\n\nTipType Converting\n\n\n\nWe can use as.* functions to convert between atomic data types (e.g., as.numeric(\"1\") if for some reason our numeric values were imported as character strings)\n\n\n\n\nVectors\nA vector is a 1-dimensional collection of elements of the same type (that is, all numeric, character, etc.). We create vectors using the c() function which combines or concatenates elements.\n\nMixing data types in R will perform implicit coercion, which basically means it will convert everything into the most flexible type. The flexibility of objects in R from most to least is: character &gt; double &gt; integer &gt; logical.\nIn R, many functions or operations are vectorized, meaning they will apply math/functions/operations to every element of the vector automatically.\n\n\n# Creating a numeric vector\nmy_counts &lt;- c(12, 4, 30, 0)\n\n# Vectorized maths\nmy_counts_doubled &lt;- my_counts * 2\nmy_counts_doubled\n\n[1] 24  8 60  0\n\n# Coercion of data: what do you think this will be converted to?\nmessy_vector &lt;- c(1, \"shikaka\", TRUE)\ntypeof(messy_vector)\n\n[1] \"character\"\n\n\nVectors can also have named elements which can be used to reference specific values:\n\nmy_vector &lt;- c(vial_1 = 20, vial_2 = 43, vial_3 = 12)\nmy_vector\n\nvial_1 vial_2 vial_3 \n    20     43     12 \n\n\n\n\nLists\nLists are very much like vectors, but they can hold different data types (including things like other lists). You can essentially put anything into them and retain its native data type.\n\nCreated using list()\nWe access elements using single brackets [] (which returns a sub-list) or double brackets [[]] or $ (which extracts the actual object, e.g., another list, character, or vector).\n\n\n# Creating a list\ncamera_traps &lt;- list(\n  site_id = \"SITE-01\",\n  active = TRUE,\n  battery = 88.5,\n  target_species = c(\"affinis\", \"auricomus\", \"impatiens\")\n)\n\n# Exctracting/accessing elements\ncamera_traps$site_id\n\n[1] \"SITE-01\"\n\ncamera_traps[[4]][1] # list element 4, object 1 (i.e., first target species)\n\n[1] \"affinis\"\n\n\nWe can visualize lists using a series of nested boxes, as well as how different subsetting commands grab data from lists:\n\n\n\n\n\n\n\nData frames and tibbles\nMost of us will work with tabular data 90% of the time. Tabular data, that is, a standard excel or Google Sheets file, arranged in a two-dimensional grid of rows and columns, is what most of us are familiar using to aggregate data from experiments and observational studies. When we bring these data into R, we’ll bring them in as data frames. At their core, data frames are essentially lists (each list is a “column”) of equal-length vectors (each vector element is a “row”).\n\n\n\n\n\n\nAccessing data in data frames\nBecause data frames are essentially lists, the manner in which we access data is very similar. We’ll discuss more advanced/modern ways to access data in the coming weeks, but the base R ways to get at data are:\n\nExtract column:\n\nBy name:my_df$col_1 or my_df[, \"col_1\"] or my_df[[\"col_1\"]]\nBy index: my_df[, 1] or my_df[[1]]\n\nExtract row:\n\nmy_df[1, ] (extracts row 1 across all columns)\n\nExtract cell:\n\nmy_df[1, \"col_1\"] or my_df[1, 1]\n\nExtract range:\n\nmy_df[1:5, c(\"col_1\", \"col_2\")]\n\n\n\n\nOk, got data frames ✅, what the hell is a tibble?\nGreat question! A tibble is a type of data frame. But a data frame is not necessarily a tibble! Tibbles are a special type of data frame that belong to the Tidyverse: a series of R packages and a philosophy of data organization and presentation. The developers describe them as: &gt; “Tibbles are data.frames that are lazy and surly: they do less (i.e. they don’t change variable names or types, and don’t do partial matching) and complain more (e.g. when a variable does not exist). This forces you to confront problems earlier, typically leading to cleaner, more expressive code. Tibbles also have an enhanced print() method which makes them easier to use with large datasets containing complex objects.”\nThe visualization capacity alone makes them worth using, and they play nicely with all of the other tidyverse packages that we’ll be using throughout this semester. Here are the big advantages of tibbles:\n\nNo unintended vector dropping (drop = FALSE by default): When subsetting a single column in a standard data.frame, base R silently simplifies the output into a 1D vector. A tibble always returns a 2D tibble unless explicitly told otherwise, preventing downstream code breakage in functions expecting tabular data.\n\nlibrary(tibble)\n\n# Base Data Frame\ndf &lt;- data.frame(a = 1:3, b = c(\"x\", \"y\", \"z\"))\nclass(df[, \"a\"]) \n# [1] \"integer\"  &lt;-- Automatically dropped to a vector!\n\n# Tibble\ntbl &lt;- tibble(a = 1:3, b = c(\"x\", \"y\", \"z\"))\nclass(tbl[, \"a\"]) \n# [1] \"tbl_df\" \"tbl\" \"data.frame\"  &lt;-- Remains a 1-column tibble!\n\nNo partial name matching: Base data frames try to guess column names if you make a typo or use shorthand. Tibbles require exact column matching and trigger a warning if a column doesn’t exist, preventing silent logical errors.\n\n# Base Data Frame (Silently matches \"species_name\" via \"$spec\")\ndf &lt;- data.frame(species_name = c(\"affinis\", \"impatiens\"))\ndf$spec\n# [1] \"affinis\" \"impatiens\"  &lt;-- Dangerous!\n\n# Tibble\ntbl &lt;- tibble(species_name = c(\"affinis\", \"impatiens\"))\ntbl$spec\n# NULL\n# Warning message: Unknown or uninitialised column: `spec`.\n\nBetter printing for large datasets: Printing a large data.framecan easily overwhelm your screen by dumping thousands of rows and wrapping dozens of columns. Tibbles automatically truncate output to 10 rows, fit columns to your console width, displays data types for every column, and adds colored text to help elements stand out.\n\nlibrary(tibble)\n# Creating a large-ish dataset\ndf_large  &lt;- data.frame(id = 1:100, x = runif(100), y = rnorm(100))\ntbl_large &lt;- as_tibble(df_large)\n\n# Printing base df floods the console with oodles of lines\nprint(df_large) \n\n     id          x            y\n1     1 0.54582699  0.286403114\n2     2 0.24025700  0.867881085\n3     3 0.19558352  0.140009287\n4     4 0.04693249 -0.506349240\n5     5 0.51029791  2.425200921\n6     6 0.64547969  0.701184707\n7     7 0.14441322 -0.384178401\n8     8 0.59699518 -0.292944739\n9     9 0.11938823 -0.999375425\n10   10 0.20042584  0.329249105\n11   11 0.92491469 -2.098745627\n12   12 0.95433652 -0.553857562\n13   13 0.08244521 -1.272886866\n14   14 0.39085292  1.322075122\n15   15 0.39547587  1.689751188\n16   16 0.57635318 -0.522572501\n17   17 0.36681256  1.675647196\n18   18 0.63429373  0.193763884\n19   19 0.74072854 -0.629462940\n20   20 0.73415352  1.196909250\n21   21 0.06678528  0.509366934\n22   22 0.34650642  0.935163675\n23   23 0.67742951  1.155644385\n24   24 0.77686999  1.255193501\n25   25 0.06161827 -0.351017399\n26   26 0.89728564  1.198353300\n27   27 0.79567537 -1.860646490\n28   28 0.18399555 -0.343363301\n29   29 0.76813652 -0.546640343\n30   30 0.89334266 -0.454599065\n31   31 0.18409781 -0.095029193\n32   32 0.68242243 -0.882172497\n33   33 0.30830653  1.201203555\n34   34 0.84048735  0.519365425\n35   35 0.08029250  1.967999122\n36   36 0.67425113  0.594100789\n37   37 0.10190734  0.468197262\n38   38 0.87838979 -0.404410392\n39   39 0.26963965  1.129428549\n40   40 0.63317512  1.126183303\n41   41 0.20352933 -0.284519352\n42   42 0.15699417  0.718138930\n43   43 0.43533565  0.131616104\n44   44 0.61000711 -0.135121205\n45   45 0.37391926  0.650689814\n46   46 0.96971251  1.296090676\n47   47 0.41986547 -1.349946995\n48   48 0.28451592  0.474099740\n49   49 0.69780697 -0.024937729\n50   50 0.31399143  0.219590875\n51   51 0.93985562 -0.925357691\n52   52 0.28885231 -0.309935571\n53   53 0.67701352  0.515817141\n54   54 0.22777865 -0.063165299\n55   55 0.32026754 -1.699051707\n56   56 0.86788700  0.585164284\n57   57 0.06430185  1.681346613\n58   58 0.97877898  0.437769566\n59   59 0.95643602 -1.253471746\n60   60 0.20322765  0.548909501\n61   61 0.77466682  0.558723905\n62   62 0.95475149 -0.564178837\n63   63 0.88210987 -0.247481366\n64   64 0.04935780  0.244148936\n65   65 0.16564503 -1.982774194\n66   66 0.66181933  0.866709819\n67   67 0.46666018 -1.143301996\n68   68 0.27937246  0.059776954\n69   69 0.34055787  0.612939479\n70   70 0.23010615 -0.371279233\n71   71 0.09548518  0.478134078\n72   72 0.04720132  0.890390900\n73   73 0.49773507 -0.707253539\n74   74 0.86317351 -0.340432339\n75   75 0.85821151  1.199059120\n76   76 0.79215190 -1.916768693\n77   77 0.08650397  0.304241880\n78   78 0.28522624  0.083752135\n79   79 0.72151106  0.505332563\n80   80 0.18028255  1.227511180\n81   81 0.88355057 -0.877630507\n82   82 0.74521317  0.105597530\n83   83 0.20423642  0.925479153\n84   84 0.39549510 -0.430873226\n85   85 0.66538374 -0.545223085\n86   86 0.89915590 -0.815483630\n87   87 0.21972001  0.369136729\n88   88 0.79490301  0.989225955\n89   89 0.05294658  0.116520234\n90   90 0.91870127 -0.570337670\n91   91 0.58496329 -1.800852052\n92   92 0.90288413 -0.522062722\n93   93 0.40649193  0.777324958\n94   94 0.35672075  0.545912043\n95   95 0.36503133 -0.002911415\n96   96 0.17373758 -0.100366572\n97   97 0.27876956 -0.228394998\n98   98 0.92436536  1.393768619\n99   99 0.18016090 -1.161209150\n100 100 0.92558349 -0.005020367\n\n# Printing tibble gives a clean, readable overview with data types (e.g., &lt;int&gt;, &lt;dbl&gt;)\ntbl_large\n\n# A tibble: 100 × 3\n      id      x      y\n   &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n 1     1 0.546   0.286\n 2     2 0.240   0.868\n 3     3 0.196   0.140\n 4     4 0.0469 -0.506\n 5     5 0.510   2.43 \n 6     6 0.645   0.701\n 7     7 0.144  -0.384\n 8     8 0.597  -0.293\n 9     9 0.119  -0.999\n10    10 0.200   0.329\n# ℹ 90 more rows\n\n\nBetter column construction: When creating a tibble, you can reference variables created earlier in the exact same call. Base data.frame throws an error if you attempt this.\n\n# Works in tibble\ntbl &lt;- tibble(\n  x = 1:5,\n  y = x * 2  # References 'x' immediately\n)\n\n\n\n\n\nFunctions\nFunctions are code objects that perform operations on some input (called arguments) and return some output. As we discussed last week, anything with some word followed by () is a function. R has thousands of built in functions, and packages that we install come with their own sets of functions. We can also create our own! In fact, we’ll spend a whole chunk of a class on this topic as knowing how to do this can save you a ton of time and make fewer mistakes than simply copying and pasting code over and over again.\nAs a quick example, we can create a function to calculate the rate at which we capture images of insects in a camera trap:\n\n# Defining our functions name and what it does\ncalculate_trap_rate &lt;- function(image_count, days_active) {\n  rate &lt;- image_count / days_active\n  return(rate)\n}\n\n# Using the function\ncalculate_trap_rate(image_count = 142, days_active = 7)\n\n[1] 20.28571",
+    "text": "Tour de Objects 🚴 🚴 🚴💨\nAs we discussed last week, programming in R is all about creating, maniupulating, and operating on objects.\n\nThe atomic data types\nR has 6 basic (“atomic”) vector types, but 4 are most commonly used:\n\n\n\n\n\n\n\n\nType\nDescription\nExamples\n\n\n\n\nLogical\nBoolean values (TRUE / FALSE)\nTRUE, FALSE, T, F\n\n\nNumeric (Double)\nReal numbers (default numeric type)\n3.14, 42.0\n\n\nNumeric (Integer)\nWhole numbers (designated with L)\n42L\n\n\nCharacter\nText strings\n\"hello\", \"camera trap\"\n\n\nComplex / Raw\nImaginary numbers or raw bytes (rare)\n1 + 4i, charToRaw(\"A\")\n\n\n\n\n\n\n\n\n\nTipType Checking\n\n\n\nUse typeof() to check an object’s underlying storage type, and is.* functions (e.g., is.numeric(), is.character()) to test for specific types.\n\n\n\n# Create atomic variables\nmy_numeric   &lt;- 42.5\nmy_integer   &lt;- 42L\nmy_character &lt;- \"iBUG Lab\"\nmy_logical   &lt;- TRUE\n\n# Check types\ntypeof(my_numeric)\n\n[1] \"double\"\n\ntypeof(my_integer)\n\n[1] \"integer\"\n\nis.numeric(my_character)\n\n[1] FALSE\n\n\n\n\n\n\n\n\nTipType Converting\n\n\n\nWe can use as.* functions to convert between atomic data types (e.g., as.numeric(\"1\") if for some reason our numeric values were imported as character strings)\n\n\n\n\nVectors\nA vector is a 1-dimensional collection of elements of the same type (that is, all numeric, character, etc.). We create vectors using the c() function which combines or concatenates elements.\n\nMixing data types in R will perform implicit coercion, which basically means it will convert everything into the most flexible type. The flexibility of objects in R from most to least is: character &gt; double &gt; integer &gt; logical.\nIn R, many functions or operations are vectorized, meaning they will apply math/functions/operations to every element of the vector automatically.\n\n\n# Creating a numeric vector\nmy_counts &lt;- c(12, 4, 30, 0)\n\n# Vectorized maths\nmy_counts_doubled &lt;- my_counts * 2\nmy_counts_doubled\n\n[1] 24  8 60  0\n\n# Coercion of data: what do you think this will be converted to?\nmessy_vector &lt;- c(1, \"shikaka\", TRUE)\ntypeof(messy_vector)\n\n[1] \"character\"\n\n\nVectors can also have named elements which can be used to reference specific values:\n\nmy_vector &lt;- c(vial_1 = 20, vial_2 = 43, vial_3 = 12)\nmy_vector\n\nvial_1 vial_2 vial_3 \n    20     43     12 \n\n\n\n\nLists\nLists are very much like vectors, but they can hold different data types (including things like other lists). You can essentially put anything into them and retain its native data type.\n\nCreated using list()\nWe access elements using single brackets [] (which returns a sub-list) or double brackets [[]] or $ (which extracts the actual object, e.g., another list, character, or vector).\n\n\n# Creating a list\ncamera_traps &lt;- list(\n  site_id = \"SITE-01\",\n  active = TRUE,\n  battery = 88.5,\n  target_species = c(\"affinis\", \"auricomus\", \"impatiens\")\n)\n\n# Exctracting/accessing elements\ncamera_traps$site_id\n\n[1] \"SITE-01\"\n\ncamera_traps[[4]][1] # list element 4, object 1 (i.e., first target species)\n\n[1] \"affinis\"\n\n\nWe can visualize lists using a series of nested boxes, as well as how different subsetting commands grab data from lists:\n\n\n\n\n\n\n\nData frames and tibbles\nMost of us will work with tabular data 90% of the time. Tabular data, that is, a standard excel or Google Sheets file, arranged in a two-dimensional grid of rows and columns, is what most of us are familiar using to aggregate data from experiments and observational studies. When we bring these data into R, we’ll bring them in as data frames. At their core, data frames are essentially lists (each list is a “column”) of equal-length vectors (each vector element is a “row”).\n\n\n\n\n\n\nAccessing data in data frames\nBecause data frames are essentially lists, the manner in which we access data is very similar. We’ll discuss more advanced/modern ways to access data in the coming weeks, but the base R ways to get at data are:\n\nExtract column:\n\nBy name:my_df$col_1 or my_df[, \"col_1\"] or my_df[[\"col_1\"]]\nBy index: my_df[, 1] or my_df[[1]]\n\nExtract row:\n\nmy_df[1, ] (extracts row 1 across all columns)\n\nExtract cell:\n\nmy_df[1, \"col_1\"] or my_df[1, 1]\n\nExtract range:\n\nmy_df[1:5, c(\"col_1\", \"col_2\")]\n\n\n\n\nOk, got data frames ✅, what the hell is a tibble?\nGreat question! A tibble is a type of data frame. But a data frame is not necessarily a tibble! Tibbles are a special type of data frame that belong to the Tidyverse: a series of R packages and a philosophy of data organization and presentation. The developers describe them as: &gt; “Tibbles are data.frames that are lazy and surly: they do less (i.e. they don’t change variable names or types, and don’t do partial matching) and complain more (e.g. when a variable does not exist). This forces you to confront problems earlier, typically leading to cleaner, more expressive code. Tibbles also have an enhanced print() method which makes them easier to use with large datasets containing complex objects.”\nThe visualization capacity alone makes them worth using, and they play nicely with all of the other tidyverse packages that we’ll be using throughout this semester. Here are the big advantages of tibbles:\n\nNo unintended vector dropping (drop = FALSE by default): When subsetting a single column in a standard data.frame, base R silently simplifies the output into a 1D vector. A tibble always returns a 2D tibble unless explicitly told otherwise, preventing downstream code breakage in functions expecting tabular data.\n\nlibrary(tibble)\n\n# Base Data Frame\ndf &lt;- data.frame(a = 1:3, b = c(\"x\", \"y\", \"z\"))\nclass(df[, \"a\"]) \n# [1] \"integer\"  &lt;-- Automatically dropped to a vector!\n\n# Tibble\ntbl &lt;- tibble(a = 1:3, b = c(\"x\", \"y\", \"z\"))\nclass(tbl[, \"a\"]) \n# [1] \"tbl_df\" \"tbl\" \"data.frame\"  &lt;-- Remains a 1-column tibble!\n\nNo partial name matching: Base data frames try to guess column names if you make a typo or use shorthand. Tibbles require exact column matching and trigger a warning if a column doesn’t exist, preventing silent logical errors.\n\n# Base Data Frame (Silently matches \"species_name\" via \"$spec\")\ndf &lt;- data.frame(species_name = c(\"affinis\", \"impatiens\"))\ndf$spec\n# [1] \"affinis\" \"impatiens\"  &lt;-- Dangerous!\n\n# Tibble\ntbl &lt;- tibble(species_name = c(\"affinis\", \"impatiens\"))\ntbl$spec\n# NULL\n# Warning message: Unknown or uninitialised column: `spec`.\n\nBetter printing for large datasets: Printing a large data.framecan easily overwhelm your screen by dumping thousands of rows and wrapping dozens of columns. Tibbles automatically truncate output to 10 rows, fit columns to your console width, displays data types for every column, and adds colored text to help elements stand out.\n\nlibrary(tibble)\n# Creating a large-ish dataset\ndf_large  &lt;- data.frame(id = 1:100, x = runif(100), y = rnorm(100))\ntbl_large &lt;- as_tibble(df_large)\n\n# Printing base df floods the console with oodles of lines\nprint(df_large) \n\n     id          x           y\n1     1 0.82052420 -1.64846841\n2     2 0.27859394 -1.31821858\n3     3 0.11841655  0.72858545\n4     4 0.99506940  0.71225138\n5     5 0.38192732 -0.50666745\n6     6 0.23747040 -0.57160293\n7     7 0.14351214  1.98079428\n8     8 0.86038038  2.30326555\n9     9 0.66429393 -1.12919338\n10   10 0.90883220 -0.83564771\n11   11 0.15373739  1.15331036\n12   12 0.77668400  2.01098056\n13   13 0.80906738  0.13252176\n14   14 0.87697566  1.07026507\n15   15 0.28085746 -0.16712419\n16   16 0.56758996  0.08981764\n17   17 0.52948638 -1.31952298\n18   18 0.64090970 -0.68995053\n19   19 0.09356379 -0.75842417\n20   20 0.40176878  0.99296704\n21   21 0.15716271  1.00448993\n22   22 0.29327450 -0.60759143\n23   23 0.01027302  1.14807210\n24   24 0.99071958  0.64704201\n25   25 0.90195354  0.94990537\n26   26 0.25774208 -0.03011704\n27   27 0.11029600  1.53242027\n28   28 0.99542193  0.33105523\n29   29 0.39811347  0.71056363\n30   30 0.82923179  1.20936781\n31   31 0.16969618 -1.40444402\n32   32 0.77111609 -0.16125286\n33   33 0.48483560  0.52233039\n34   34 0.52735651  0.40061821\n35   35 0.72766766  1.52157276\n36   36 0.39757273  0.89689710\n37   37 0.09568866  0.87287157\n38   38 0.58636631 -2.03472621\n39   39 0.93372106 -1.24950871\n40   40 0.28536105 -1.38251195\n41   41 0.93000375 -0.75826717\n42   42 0.64287111 -0.81571103\n43   43 0.45956955  1.18581402\n44   44 0.28854038 -0.21364484\n45   45 0.79779545  1.01630663\n46   46 0.28349258  0.06352959\n47   47 0.56788980 -0.46087791\n48   48 0.58116646  0.41750932\n49   49 0.69940573 -0.48235374\n50   50 0.77374251  0.23757922\n51   51 0.93371153 -0.95723316\n52   52 0.72022116  1.44923777\n53   53 0.66244416  1.44324454\n54   54 0.58913206  0.31860672\n55   55 0.58775024 -0.63316122\n56   56 0.46684039  0.11504922\n57   57 0.47714224  1.50070540\n58   58 0.92564573  0.24432858\n59   59 0.55900454 -0.10140542\n60   60 0.85621464 -1.06767409\n61   61 0.17054560 -1.00427034\n62   62 0.35958629  0.25678347\n63   63 0.71329385  0.69067425\n64   64 0.94628863 -0.87641258\n65   65 0.30979737  3.18358624\n66   66 0.92394740  0.86055604\n67   67 0.75275369 -0.80780415\n68   68 0.58826269  0.53566950\n69   69 0.95468870 -1.39068232\n70   70 0.60318486 -1.09747417\n71   71 0.75381592 -0.34861919\n72   72 0.67741698 -0.11111531\n73   73 0.38557721 -2.33983282\n74   74 0.36169020  0.64425008\n75   75 0.34724999  1.83616501\n76   76 0.30017206 -0.57616482\n77   77 0.53869782  0.56174470\n78   78 0.02576207  0.16260809\n79   79 0.10874460  0.38089064\n80   80 0.40185161 -0.10607981\n81   81 0.58291649 -0.00149893\n82   82 0.72587013  0.14989116\n83   83 0.45605463 -1.07263735\n84   84 0.02287565 -0.94595007\n85   85 0.02328593 -1.70376254\n86   86 0.48010952  0.01100322\n87   87 0.19739614  2.44853366\n88   88 0.54487882 -0.82937151\n89   89 0.92947838 -0.80833122\n90   90 0.90409046  1.34533633\n91   91 0.81472287  1.16172469\n92   92 0.75176873  0.99142443\n93   93 0.02373025  1.34085569\n94   94 0.46904484 -0.87034185\n95   95 0.28228651 -1.09643141\n96   96 0.07441301  1.77107271\n97   97 0.59909828  0.34630868\n98   98 0.05638100 -1.23179087\n99   99 0.71787647  0.64933555\n100 100 0.45257233  0.54671731\n\n# Printing tibble gives a clean, readable overview with data types (e.g., &lt;int&gt;, &lt;dbl&gt;)\ntbl_large\n\n# A tibble: 100 × 3\n      id     x      y\n   &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;\n 1     1 0.821 -1.65 \n 2     2 0.279 -1.32 \n 3     3 0.118  0.729\n 4     4 0.995  0.712\n 5     5 0.382 -0.507\n 6     6 0.237 -0.572\n 7     7 0.144  1.98 \n 8     8 0.860  2.30 \n 9     9 0.664 -1.13 \n10    10 0.909 -0.836\n# ℹ 90 more rows\n\n\nBetter column construction: When creating a tibble, you can reference variables created earlier in the exact same call. Base data.frame throws an error if you attempt this.\n\n# Works in tibble\ntbl &lt;- tibble(\n  x = 1:5,\n  y = x * 2  # References 'x' immediately\n)\n\n\n\n\n\nFunctions\nFunctions are code objects that perform operations on some input (called arguments) and return some output. As we discussed last week, anything with some word followed by () is a function. R has thousands of built in functions, and packages that we install come with their own sets of functions. We can also create our own! In fact, we’ll spend a whole chunk of a class on this topic as knowing how to do this can save you a ton of time and make fewer mistakes than simply copying and pasting code over and over again.\nAs a quick example, we can create a function to calculate the rate at which we capture images of insects in a camera trap:\n\n# Defining our functions name and what it does\ncalculate_trap_rate &lt;- function(image_count, days_active) {\n  rate &lt;- image_count / days_active\n  return(rate)\n}\n\n# Using the function\ncalculate_trap_rate(image_count = 142, days_active = 7)\n\n[1] 20.28571",
     "crumbs": [
       "Content",
       "Module 1: Introduction to Data Science and R",
@@ -723,6 +771,114 @@
       "Content",
       "Module 1: Introduction to Data Science and R",
       "Week 2: Data structures, objects, code style, etc"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html",
+    "href": "content/w11-content.html",
+    "title": "Week 11",
+    "section": "",
+    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed\n\n\n\n\n\n\nWhat is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?\n\n\n\n\n Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#readings",
+    "href": "content/w11-content.html#readings",
+    "title": "Week 11",
+    "section": "",
+    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#questionstopics-well-address-this-week",
+    "href": "content/w11-content.html#questionstopics-well-address-this-week",
+    "title": "Week 11",
+    "section": "",
+    "text": "What is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#slides",
+    "href": "content/w11-content.html#slides",
+    "title": "Week 11",
+    "section": "",
+    "text": "Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
+    "href": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
+    "title": "Week 11",
+    "section": "Reading data from the internet: why do it?",
+    "text": "Reading data from the internet: why do it?\nUp until now, we’ve worked almost exclusively with data files that we read into R from our computers (.csv, .txt, .xls, etc.). This is the most traditional way that most folks load data into R for their data analysis and plotting, mostly becuase we often generate the data files ourselves through data collection and transcribing those data into some tabular form. However, many of us may also work with publicly availble data such as species occurrence records, climate data, soil data, land use data, and many other things. Sure, we can go out there, download these data, save them to our computers and then load them in to work on, but this process is a bit inefficient and can set you up for complications, such as:\n\nMoving from dynamic to static data: When we download a dataset, we take a dynamic data source and convert it into a static snapshot on your machine. Any time the data are updated, you’d need to know about this, re-download it, overwrite or duplicate the existing data, and then re-run your analyses. This risks:\n\nmissing data updates and working on out-of-date files\nmessing up the data transfer or losing track of data files\nduplicates (or more) the amount of storage space needed on your machine\nmakes your analyses dependent on local data that collaborators, other researchers need to also download/find and link to your analytical workflow.\n\nDecreases transparency/reproducibility: By manually accessing data on websites and then moving files around, we run the risk of not documenting important steps in the data acquisition process (search parameters, data formats, etc.) that limit the reproducibility and transparency of your project. Unless you write down exactly what you did, someone else may end up getting a totally different set of data to work with and therefore coming to vastly different conclusions.\nImpeding scalability of your work: If you are working with large datasets with hundreds of thousands or millions of records, managing all of these records manually makes scaling your analysis very challenging. The bigger things get, the more difficult it is to directly implement the files into your workflow (i.e., can’t host and track on GitHub, so need to find another place for the data to live long-term).\n\n\n\n\n\n\n\nImportantReproducible code does not necessarily mean reproducible data.\n\n\n\nFor research workflows, I generally recommend downloading and archiving a snapshot of the retrieved data alongside the code, especially for published analyses. This preserves the exact data used in an analysis while retaining the benefits of programmatic acquisition, allowing your or others to re-run your code as data sources are updated.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
+    "href": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
+    "title": "Week 11",
+    "section": "Getting data from the internet: how do we do it?",
+    "text": "Getting data from the internet: how do we do it?\nThe internet is a vast ocean of data that we can both bathe in, but also drown in. There are a bunch of pre-built tools that help us to access data in a systematic and reproducibile way, and these methods are called application programming interfaces (APIs). APIs are a standardized way for one software application to communicate with another software application and request information or services.\nIn the context of ecological/biological data science, an API allows you to programmatically communicate with an external database or data service to retrieve data directly into your R workflow. Rather than navigating to a website, finding a dataset, downloading a file, and importing it into R, you can use code to send a request to the data provider and receive the requested data directly.\n\nFor us, there are a ton of R packages that enable easy access and navigation of data source APIs so that we can write familiar R code/functions and let the package operate behind the scenes to convert these commands to those interpretable by the API, yielding what we want.\n\n\n\n\n\n\nNote\n\n\n\nAn API and an R package are not the same thing. - API: The interface provided by an external service that allows software to communicate with it. - R package: A collection of R functions that makes interacting with that service easier.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
+    "href": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
+    "title": "Week 11",
+    "section": "A bestiary of data APIs and R packages to access them",
+    "text": "A bestiary of data APIs and R packages to access them\n\nBiodiversity, species occurrence, and taxonomy\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nrgbif\nGlobal Biodiversity Information Facility (GBIF)\nSpecies occurrence records, taxonomy, collection locations, dates, and metadata\n\n\nspocc\nMultiple biodiversity repositories\nOccurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others\n\n\nrinat\niNaturalist\nCommunity-submitted species observations, observation dates, locations, and identifications\n\n\nauk\neBird\nBird observation records and checklists from eBird data downloads\n\n\nrebird\neBird\nRecent observations, regional observations, hotspots, and species information\n\n\ntaxize\nMultiple taxonomic databases\nTaxonomic name resolution, synonyms, classification, and species names\n\n\nworrms\nWorld Register of Marine Species\nMarine species taxonomy and accepted names\n\n\nrfishbase\nFishBase\nFish taxonomy, traits, ecology, and distribution information\n\n\nrredlist\nIUCN Red List\nConservation status and species threat assessments\n\n\n\n\n\nClimate, weather, and meteorological data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nprism\nOregon PRISM\nGridded rasters for the continental US at 4 different temporal scales: daily, monthly, annual, and 30 year normals\n\n\nnasapower\nNASA POWER\nDaily meteorological data, temperature, precipitation, humidity, solar radiation, and wind\n\n\ndaymetr\nDaymet\nGridded daily weather data for North America, including temperature, precipitation, and vapor pressure\n\n\nrnoaa\nNOAA\nHistorical weather observations, climate station data, and other NOAA datasets\n\n\nMODISTools\nMODIS\nSatellite-derived vegetation indices, land surface temperature, and other remote sensing products\n\n\nphenocamr\nPhenoCam Network\nNear-surface vegetation imagery and derived phenological time series\n\n\ngeodata\nMultiple global environmental datasets\nClimate, elevation, land cover, soils, species distributions, and CMIP6 climate projections\n\n\n\n\n\nHydrology, water quality, and aquatic ecosystems\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\ndataRetrieval\nUSGS and EPA Water Quality Portal\nStreamflow, water levels, groundwater, water quality, and monitoring station metadata\n\n\nrnoaa\nNOAA\nWater-related climate and environmental observations\n\n\nnhdplusTools\nUSGS National Hydrography datasets\nStream networks, watersheds, flowlines, and hydrologic network information\n\n\n\n\n\nLong-term ecological monitoring and research networks\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nlterdatasampler\nNational Ecological Observatory Network (NEON)\nLTER datasets for teaching and data science training\n\n\nneonUtilities\nNational Ecological Observatory Network (NEON)\nInsect surveys, plant communities, soil, microbial communities, aquatic organisms, environmental sensors, and remote sensing\n\n\nrdataone\nDataONE\nEcological datasets from a federation of environmental research data repositories\n\n\npangaear\nPANGAEA\nPublished environmental, geological, oceanographic, and ecological datasets\n\n\nrdryad\nDryad\nResearch datasets associated with published scientific studies\n\n\nMODISTools\nMODIS\nSatellite-derived ecological and environmental observations\n\n\n\n\n\nSoils, land cover, elevation, and spatial environmental data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nsoilDB\nUSDA NRCS soil databases\nSoil properties, soil profiles, horizons, and spatial soil survey information\n\n\nFedData\nMultiple US federal agencies\nElevation, hydrography, soil surveys, land cover, climate, and protected areas\n\n\ngeodata\nMultiple global sources\nElevation, climate, land cover, soil, and species distribution datasets\n\n\nelevatr\nElevation data services\nElevation values and digital elevation models for specified locations\n\n\nrnaturalearth\nNatural Earth\nCountry boundaries, administrative boundaries, and other geographic features\n\n\ncdlTools\nUnited States Department of Agriculture\nCropland Data Layer (CDL); 30m resolution landcover crop map of the contiguous United States\n\n\n\n\n\nPublished research datasets and ecological data repositories\n\n\n\n\n\n\n\n\nR package\nRepository\nWhat it does\n\n\n\n\npangaear\nPANGAEA\nSearch and retrieve published environmental datasets\n\n\nrdryad\nDryad\nSearch for and download datasets associated with publications\n\n\nrdataone\nDataONE\nDiscover, retrieve, and manage data from federated ecological repositories\n\n\nzen4R\nZenodo\nSearch, download, and deposit research datasets\n\n\ndeposits\nR Open Science\nZenodo and FigShare research datasets with common interface\n\n\n\nEach one of these packages has its own specific documentation in how we use it, so there isn’t a single best way to train how to get data from any of these sources. However, we’ll step through a couple of examples from common sources so we can get some practice.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#worked-data-api-examples",
+    "href": "content/w11-content.html#worked-data-api-examples",
+    "title": "Week 11",
+    "section": "Worked data API examples",
+    "text": "Worked data API examples\n\nOccurrence records of sandhill cranes in North America (Antigone canadensis)\nData Source: GBIF  Package: rgbif\nWe’re interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on BLAH (enter your favorite research question here). We’ll ue the rgbif package to get at records (we could also use ebird [auk package]) and many repositories may have overlapping datasets. For simplicity, we’ll just use GBIF:\n\nlibrary(rgbif)\nlibrary(tidyverse)\nlibrary(sf)\n\nLinking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE\n\nlibrary(rnaturalearth)\n\n# Start by finding the taxonomic key for sandhill cranes\ntaxonKey &lt;- name_backbone(\"Antigone canadensis\")$usageKey\n\n# Now search GBIF for records of that taxon key, limit to 500 records for brevity\ncrane.df &lt;- occ_search(\n    taxonKey = taxonKey,\n    limit = 500\n)$data |&gt;\n    as_tibble()\n\ncrane.df\n\n# A tibble: 500 × 96\n   key        scientificName  decimalLatitude decimalLongitude issues datasetKey\n   &lt;chr&gt;      &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     \n 1 5938029588 Antigone canad…            41.9            -88.2 cdc,c… 50c9509d-…\n 2 5938036709 Antigone canad…            29.9            -95.9 cdc,c… 50c9509d-…\n 3 5938036902 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n 4 5938041557 Antigone canad…            35.2           -107.  cdc,c… 50c9509d-…\n 5 5938043915 Antigone canad…            29.7            -81.5 cdc,c… 50c9509d-…\n 6 5938044736 Antigone canad…            28.0            -80.6 cdc,c… 50c9509d-…\n 7 5938058628 Antigone canad…            28.5            -81.4 cdc,c… 50c9509d-…\n 8 5938066715 Antigone canad…            41.9            -74.0 cdc,c… 50c9509d-…\n 9 5938070898 Antigone canad…            45.7           -123.  cdc,c… 50c9509d-…\n10 5938083562 Antigone canad…            27.7            -97.3 cdc,c… 50c9509d-…\n# ℹ 490 more rows\n# ℹ 90 more variables: publishingOrgKey &lt;chr&gt;, X.CitizenScience. &lt;chr&gt;,\n#   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,\n#   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,\n#   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, basisOfRecord &lt;chr&gt;,\n#   occurrenceStatus &lt;chr&gt;, taxonKey &lt;int&gt;, kingdomKey &lt;int&gt;, phylumKey &lt;int&gt;,\n#   classKey &lt;int&gt;, orderKey &lt;int&gt;, familyKey &lt;int&gt;, genusKey &lt;int&gt;, …\n\n\nSweet! That was pretty easy. Let’s make a quick map just so see what these records look like and that they’re spatially where we’d expect them to be:\n\n# Make a quick map of where these records occur\nnorth_america &lt;- ne_countries(\n  continent = \"North America\",\n  returnclass = \"sf\"\n)\n\n# Plot occurrence records\nggplot() +\n  geom_sf(\n    data = north_america,\n    fill = \"gray95\",\n    color = \"gray60\",\n    linewidth = 0.3\n  ) +\n  geom_point(\n    data = crane.df,\n    aes(x = decimalLongitude, y = decimalLatitude),\n    color = \"darkorange\",\n    alpha = 0.5,\n    size = 1\n  ) +\n  coord_sf(\n    xlim = c(-170, -50),\n    ylim = c(5, 85)\n  ) +\n  labs(\n    title = \"Sandhill Crane Occurrence Records\",\n    subtitle = \"500 GBIF occurrence records from North America\",\n    x = \"Longitude\",\n    y = \"Latitude\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nUsing occ_search() here is just as an example! Serious research projects should follow the documentation from ROpenSci and use occ_download() which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation here.\n\n\n\n\nAverage annual maximum temperatures in North America from 1960-present\nData Source: WorldClim  Package: geodata\nWe’re interested in accessing all the historical average annual maximum temperature in North America, specifically the 30°x30° tile that includes the Twin Cities.\n\nlibrary(tidyverse)\nlibrary(geodata)\nlibrary(terra)\nlibrary(tidyterra)\n\nusa.tmax &lt;- worldclim_tile(\n  var = \"tmax\",\n  lon = -93.2,\n  lat = 44.98,\n  path = \"content_data/w11/\"\n)\n\nggplot() +\n  geom_spatraster(data = usa.tmax) +\n  scale_fill_whitebox_c(palette = \"muted\") +\n  labs(title = \"tmax\", fill = \"°C\") +\n  theme_minimal()\n\n\n\n\nCrop land use of Minnesota in 2012, 2018\nData Source: USDA Cropland Data Layer  Package: geodata\nWe want to get the land use rasters for cropland for the state of Minnesota for two years to compare how the acreage of corn has changed.\n\nlibrary(tidyverse)\nlibrary(cdlTools)\nlibrary(terra)\nlibrary(tidyterra)\n\ngetCDL(\n  x = \"Minnesota\",\n  year = c(2012, 2018),\n  returnType = 'terra',\n  location = \"content_data/w11/\"\n)\n\nmn.2012 &lt;- rast(\"content_data/w11/CDL_2012_27.tif\")\nmn.2018 &lt;- rast(\"content_data/w11/CDL_2018_27.tif\")\n\n# Combine three rasters into one SpatRaster\nr_stack &lt;- c(mn.2012[[1]], mn.2018[[1]])\n\n# Give layers meaningful names\nnames(r_stack) &lt;- c(\"2012\", \"2018\")\n\n# Plot as facets\nggplot() +\n  tidyterra::geom_spatraster(\n    data = r_stack,\n    use_coltab = FALSE\n  ) +\n  facet_wrap(~lyr, nrow = 1) +\n  tidyterra::scale_fill_coltab(\n    data = r_stack[[1]]\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#best-practices-for-data-management",
+    "href": "content/w11-content.html#best-practices-for-data-management",
+    "title": "Week 11",
+    "section": "Best practices for data management",
+    "text": "Best practices for data management\n\n1. I’m using data from an online repository with an R package to access the data API:\nThis is the easiest way. Here, we can code our data downloads directly using the R package (as with our three examples above!). Some of these will store .csv or .tif objects in our directories, but we don’t need to bother tracking these with git or commiting them because (1) they’re way too big, and (2), those data sources are re-built accurately from the code that we wrote to download them!\n\n\n2. I’m using data from an online repository without an R package to access the data API:\nHere, my recommendation is to download the data from your online repository and then work on it as needed for your analyses. When you’re done (i.e., publishing paper with these data), you should move the data to an online data repository that can be programmatically accessed (e.g., Zenodo, Data Dryad, Figshare) and update your scripts such that they pull the data from the repository and not from a local directory.\n\n\n3. I’ve collected my own data:\nHere, my recommendation bascially the same as 2. Compile and programmatically clean and wrangle your data. When you’re done (i.e., publishing paper with these data), you should move the RAW data to an online data repository that can be programmatically accessed (e.g., Zenodo, Data Dryad, Figshare) and update your scripts such that they pull the data from the repository and not from a local directory. That is, you “download” your raw data from the repo and then run your cleaning and wrangling scripts. Don’t just upload the final cleaned versions",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
     ]
   },
   {
@@ -1103,6 +1259,186 @@
     "text": "Connecting Git projects to GitHub\n\nThere are three primary ways to connect Git projects (i.e., RStudio projects) to GitHub. I outline each below, and in the workshop we’ll work through some of these.\n\n\n\nNew project, GitHub first: the easiest way to get a project up and running\n\n\n\n\nExisting project, GitHub first: a sort of create and copy approach. Not the best option, but it works just fine\n\n\n\n\nExisting project, GitHub last: the “proper” way to connect existing project especially when you have an existing Git repo up and running in the project\n\n\n\n\n\n\n\n\n\nTip\n\n\nI suggest you use the first option whenever possible, followed by 3, and finally 2. While 2 works, you run the risk of improperly copying or moving files and it sort of adds a lot of unncessary work."
   },
   {
+    "objectID": "content/slides/w11-slides.html#where-does-our-data-live",
+    "href": "content/slides/w11-slides.html#where-does-our-data-live",
+    "title": "Week 11",
+    "section": "Where does our data live?",
+    "text": "Where does our data live?\n\nSo far, we’ve worked mostly with files that we read into R from our own computers.\n\n\n.csv, .txt, .xls, and other files are familiar and useful.\nMany ecological projects also rely on publicly available data:\n\nSpecies occurrence records\nClimate and weather\nSoil and land cover\nHydrology and water quality\nRemote sensing and long-term monitoring\n\n\nToday: how can we access these data more systematically—and make our workflows easier to reproduce?"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#reading-data-from-the-internet-why-do-it",
+    "href": "content/slides/w11-slides.html#reading-data-from-the-internet-why-do-it",
+    "title": "Week 11",
+    "section": "Reading data from the internet: why do it?",
+    "text": "Reading data from the internet: why do it?\n\nDownloading a file manually turns a dynamic data source into a static snapshot on your computer.\n\nThat can create several complications:\n\nOut-of-date data: you may not know when the source has been updated.\nFile management: downloads can be misplaced, duplicated, or overwritten.\nStorage: large datasets can consume substantial local storage.\nCollaboration: collaborators must locate, download, and link the same files.\nReproducibility: manual search and download steps may not be documented."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#manual-downloads-can-limit-transparency-and-scale",
+    "href": "content/slides/w11-slides.html#manual-downloads-can-limit-transparency-and-scale",
+    "title": "Week 11",
+    "section": "Manual downloads can limit transparency and scale",
+    "text": "Manual downloads can limit transparency and scale\n\nWhen data acquisition happens outside the code, important decisions can be difficult to reconstruct.\n\n\nSearch terms and filters may not be recorded.\nDifferent people may download different versions or subsets.\nManually managing hundreds of thousands or millions of records does not scale well.\nLarge files often cannot be tracked directly in GitHub.\n\n\n\n\n\n\n\nImportant\n\n\nReproducible code does not necessarily mean reproducible data.\nFor research workflows, consider downloading and archiving a snapshot of retrieved data alongside the code—especially for published analyses. This preserves the exact data used while retaining the benefits of programmatic acquisition."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#getting-data-from-the-internet-how",
+    "href": "content/slides/w11-slides.html#getting-data-from-the-internet-how",
+    "title": "Week 11",
+    "section": "Getting data from the internet: how?",
+    "text": "Getting data from the internet: how?\n\nAn application programming interface (API) is a standardized way for one software application to communicate with another application and request information or services.\n\nIn ecological and biological data science, an API lets us programmatically communicate with an external database or data service and retrieve requested information directly into an R workflow.\nInstead of:\n\nNavigating to a website\nFinding a dataset\nDownloading a file\nImporting that file into R\n\n…we can write code that sends a request to the data provider."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#an-api-and-an-r-package-are-not-the-same-thing",
+    "href": "content/slides/w11-slides.html#an-api-and-an-r-package-are-not-the-same-thing",
+    "title": "Week 11",
+    "section": "An API and an R package are not the same thing",
+    "text": "An API and an R package are not the same thing\n\n\n\n\n\n\nNote\n\n\n\nAPI: the interface provided by an external service that allows software to communicate with it.\nR package: a collection of R functions that makes interacting with that service easier.\n\n\n\n\nMany R packages provide familiar functions that translate our requests into the format expected by an API.\nThe package handles much of the communication behind the scenes."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#a-bestiary-of-ecological-data-apis",
+    "href": "content/slides/w11-slides.html#a-bestiary-of-ecological-data-apis",
+    "title": "Week 11",
+    "section": "A bestiary of ecological data APIs",
+    "text": "A bestiary of ecological data APIs\nThere are R packages for accessing many kinds of ecological and environmental data.\n\nBiodiversity, species occurrence, and taxonomy\nClimate, weather, and meteorological data\nHydrology, water quality, and aquatic ecosystems\nLong-term ecological monitoring\nSoils, land cover, elevation, and spatial data\nPublished research datasets and repositories\n\nThe following slides are a starting point—not an exhaustive list."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#biodiversity-species-occurrence-and-taxonomy",
+    "href": "content/slides/w11-slides.html#biodiversity-species-occurrence-and-taxonomy",
+    "title": "Week 11",
+    "section": "Biodiversity, species occurrence, and taxonomy",
+    "text": "Biodiversity, species occurrence, and taxonomy\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nrgbif\nGBIF\nSpecies occurrences, taxonomy, locations, dates, metadata\n\n\nspocc\nMultiple repositories\nOccurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others\n\n\nrinat\niNaturalist\nCommunity observations, dates, locations, identifications\n\n\nauk\neBird\nBird observations and checklists from eBird data downloads\n\n\nrebird\neBird\nRecent and regional observations, hotspots, species information\n\n\ntaxize\nMultiple databases\nTaxonomic name resolution, synonyms, classification\n\n\nworrms\nWoRMS\nMarine species taxonomy and accepted names\n\n\nrfishbase\nFishBase\nFish taxonomy, traits, ecology, distributions\n\n\nrredlist\nIUCN Red List\nConservation status and threat assessments"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#climate-weather-and-meteorological-data",
+    "href": "content/slides/w11-slides.html#climate-weather-and-meteorological-data",
+    "title": "Week 11",
+    "section": "Climate, weather, and meteorological data",
+    "text": "Climate, weather, and meteorological data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nprism\nOregon PRISM\nGridded US climate data: daily, monthly, annual, and 30-year normals\n\n\nnasapower\nNASA POWER\nDaily temperature, precipitation, humidity, solar radiation, wind\n\n\ndaymetr\nDaymet\nGridded daily weather data for North America\n\n\nrnoaa\nNOAA\nHistorical weather observations and climate station data\n\n\nMODISTools\nMODIS\nVegetation indices, land surface temperature, remote sensing products\n\n\nphenocamr\nPhenoCam Network\nNear-surface vegetation imagery and phenological time series\n\n\ngeodata\nMultiple sources\nClimate, elevation, land cover, soils, species distributions, CMIP6 projections"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#hydrology-and-long-term-ecological-monitoring",
+    "href": "content/slides/w11-slides.html#hydrology-and-long-term-ecological-monitoring",
+    "title": "Week 11",
+    "section": "Hydrology and long-term ecological monitoring",
+    "text": "Hydrology and long-term ecological monitoring\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\ndataRetrieval\nUSGS and EPA Water Quality Portal\nStreamflow, water levels, groundwater, water quality, station metadata\n\n\nnhdplusTools\nUSGS National Hydrography datasets\nStream networks, watersheds, flowlines, hydrologic networks\n\n\nlterdatasampler\nLTER\nTeaching datasets for ecological data science\n\n\nneonUtilities\nNEON\nInsect surveys, plant communities, soils, microbes, aquatic organisms, sensors, remote sensing\n\n\nrdataone\nDataONE\nEcological datasets from federated environmental repositories"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#soils-land-cover-elevation-and-spatial-data",
+    "href": "content/slides/w11-slides.html#soils-land-cover-elevation-and-spatial-data",
+    "title": "Week 11",
+    "section": "Soils, land cover, elevation, and spatial data",
+    "text": "Soils, land cover, elevation, and spatial data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nsoilDB\nUSDA NRCS\nSoil properties, profiles, horizons, soil survey information\n\n\nFedData\nMultiple US federal agencies\nElevation, hydrography, soils, land cover, climate, protected areas\n\n\ngeodata\nMultiple global sources\nElevation, climate, land cover, soils, species distributions\n\n\nelevatr\nElevation data services\nElevation values and digital elevation models\n\n\nrnaturalearth\nNatural Earth\nCountry and administrative boundaries\n\n\ncdlTools\nUSDA\nCropland Data Layer; 30 m crop/land-cover map for the contiguous US"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#published-research-datasets-and-repositories",
+    "href": "content/slides/w11-slides.html#published-research-datasets-and-repositories",
+    "title": "Week 11",
+    "section": "Published research datasets and repositories",
+    "text": "Published research datasets and repositories\n\n\n\n\n\n\n\n\nR package\nRepository\nWhat it does\n\n\n\n\npangaear\nPANGAEA\nSearch and retrieve published environmental datasets\n\n\nrdryad\nDryad\nSearch for and download datasets associated with publications\n\n\nrdataone\nDataONE\nDiscover and retrieve data from federated repositories\n\n\nzen4R\nZenodo\nSearch, download, and deposit research datasets\n\n\ndeposits\nR Open Science\nCommon interface to Zenodo and Figshare\n\n\n\n\n\n\n\n\n\nTip\n\n\nEach package has its own documentation and conventions. There is no single way to interact with every data source—but the general workflow is similar."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#example-1-sandhill-crane-occurrence-records",
+    "href": "content/slides/w11-slides.html#example-1-sandhill-crane-occurrence-records",
+    "title": "Week 11",
+    "section": "Example 1: Sandhill crane occurrence records",
+    "text": "Example 1: Sandhill crane occurrence records\nData source: Global Biodiversity Information Facility (GBIF)\nR package: rgbif\nResearch question: retrieve historical occurrence records for sandhill cranes (Antigone canadensis) to explore their distribution across North America.\nOther repositories (for example, eBird) may contain overlapping records. We’ll use GBIF for this example."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#find-the-taxon-and-request-occurrence-records",
+    "href": "content/slides/w11-slides.html#find-the-taxon-and-request-occurrence-records",
+    "title": "Week 11",
+    "section": "Find the taxon and request occurrence records",
+    "text": "Find the taxon and request occurrence records\n\nlibrary(rgbif)\nlibrary(tidyverse)\nlibrary(sf)\nlibrary(rnaturalearth)\n\n# Find the taxonomic key for sandhill cranes\ntaxonKey &lt;- name_backbone(\"Antigone canadensis\")$usageKey\n\n# Search GBIF for records associated with that taxon key\n# Limit to 500 records here for brevity\ncrane.df &lt;- occ_search(\n  taxonKey = taxonKey,\n  limit = 500\n)$data |&gt;\n  as_tibble()"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#find-the-taxon-and-request-occurrence-records-1",
+    "href": "content/slides/w11-slides.html#find-the-taxon-and-request-occurrence-records-1",
+    "title": "Week 11",
+    "section": "Find the taxon and request occurrence records",
+    "text": "Find the taxon and request occurrence records\n\n\n# A tibble: 500 × 96\n   key        scientificName  decimalLatitude decimalLongitude issues datasetKey\n   &lt;chr&gt;      &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     \n 1 5938029588 Antigone canad…            41.9            -88.2 cdc,c… 50c9509d-…\n 2 5938036709 Antigone canad…            29.9            -95.9 cdc,c… 50c9509d-…\n 3 5938036902 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n 4 5938041557 Antigone canad…            35.2           -107.  cdc,c… 50c9509d-…\n 5 5938043915 Antigone canad…            29.7            -81.5 cdc,c… 50c9509d-…\n 6 5938044736 Antigone canad…            28.0            -80.6 cdc,c… 50c9509d-…\n 7 5938058628 Antigone canad…            28.5            -81.4 cdc,c… 50c9509d-…\n 8 5938066715 Antigone canad…            41.9            -74.0 cdc,c… 50c9509d-…\n 9 5938070898 Antigone canad…            45.7           -123.  cdc,c… 50c9509d-…\n10 5938083562 Antigone canad…            27.7            -97.3 cdc,c… 50c9509d-…\n# ℹ 490 more rows\n# ℹ 90 more variables: publishingOrgKey &lt;chr&gt;, X.CitizenScience. &lt;chr&gt;,\n#   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,\n#   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,\n#   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, basisOfRecord &lt;chr&gt;,\n#   occurrenceStatus &lt;chr&gt;, taxonKey &lt;int&gt;, kingdomKey &lt;int&gt;, phylumKey &lt;int&gt;,\n#   classKey &lt;int&gt;, orderKey &lt;int&gt;, familyKey &lt;int&gt;, genusKey &lt;int&gt;, …\n\n\nThe request returns a data frame of occurrence records, including fields such as coordinates, dates, and record metadata."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#map-the-occurrence-records",
+    "href": "content/slides/w11-slides.html#map-the-occurrence-records",
+    "title": "Week 11",
+    "section": "Map the occurrence records",
+    "text": "Map the occurrence records\n\n# Get North American country boundaries\nnorth_america &lt;- ne_countries(\n  continent = \"North America\",\n  returnclass = \"sf\"\n)\n\n# Plot the occurrence records\ncrane.plot &lt;- ggplot() +\n  geom_sf(\n    data = north_america,\n    fill = \"gray95\",\n    color = \"gray60\",\n    linewidth = 0.3\n  ) +\n  geom_point(\n    data = crane.df,\n    aes(x = decimalLongitude, y = decimalLatitude),\n    color = \"darkorange\",\n    alpha = 0.5,\n    size = 1\n  ) +\n  coord_sf(\n    xlim = c(-170, -50),\n    ylim = c(5, 85)\n  ) +\n  labs(\n    title = \"Sandhill Crane Occurrence Records\",\n    subtitle = \"500 GBIF occurrence records from North America\",\n    x = \"Longitude\",\n    y = \"Latitude\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#map-the-occurrence-records-1",
+    "href": "content/slides/w11-slides.html#map-the-occurrence-records-1",
+    "title": "Week 11",
+    "section": "Map the occurrence records",
+    "text": "Map the occurrence records"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#a-note-about-gbif-downloads",
+    "href": "content/slides/w11-slides.html#a-note-about-gbif-downloads",
+    "title": "Week 11",
+    "section": "A note about GBIF downloads",
+    "text": "A note about GBIF downloads\n\n\n\n\n\n\nImportant\n\n\nUsing occ_search() here is just an example.\nFor serious research projects, follow the rgbif documentation and use occ_download(). It requires credentials and creates DOI records for downloaded datasets, which further supports reproducibility.\nSee the rgbif documentation."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#example-2-average-annual-maximum-temperature",
+    "href": "content/slides/w11-slides.html#example-2-average-annual-maximum-temperature",
+    "title": "Week 11",
+    "section": "Example 2: Average annual maximum temperature",
+    "text": "Example 2: Average annual maximum temperature\nData source: WorldClim\nR package: geodata\nGoal: retrieve historical average annual maximum temperature for the 30° × 30° tile that includes the Twin Cities.\n\nlibrary(tidyverse)\nlibrary(geodata)\nlibrary(terra)\nlibrary(tidyterra)\n\nusa.tmax &lt;- worldclim_tile(\n  var = \"tmax\",\n  lon = -93.2,\n  lat = 44.98,\n  path = \"content_data/w11/\"\n)\n\nggplot() +\n  geom_spatraster(data = usa.tmax) +\n  scale_fill_whitebox_c(palette = \"muted\") +\n  labs(title = \"tmax\", fill = \"°C\") +\n  theme_minimal()"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#example-3-minnesota-crop-land-use-in-2012-and-2018",
+    "href": "content/slides/w11-slides.html#example-3-minnesota-crop-land-use-in-2012-and-2018",
+    "title": "Week 11",
+    "section": "Example 3: Minnesota crop land use in 2012 and 2018",
+    "text": "Example 3: Minnesota crop land use in 2012 and 2018\nData source: USDA Cropland Data Layer (CDL)\nR package: cdlTools\nGoal: retrieve land-cover rasters for Minnesota for two years and compare how crop acreage has changed.\n\nlibrary(tidyverse)\nlibrary(cdlTools)\nlibrary(terra)\nlibrary(tidyterra)\n\ngetCDL(\n  x = \"Minnesota\",\n  year = c(2012, 2018),\n  returnType = \"terra\",\n  location = \"content_data/w11/\"\n)\n\nmn.2012 &lt;- rast(\"content_data/w11/CDL_2012_27.tif\")\nmn.2018 &lt;- rast(\"content_data/w11/CDL_2018_27.tif\")"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#stack-the-rasters-and-compare-years",
+    "href": "content/slides/w11-slides.html#stack-the-rasters-and-compare-years",
+    "title": "Week 11",
+    "section": "Stack the rasters and compare years",
+    "text": "Stack the rasters and compare years\n\n# Combine the first layer from each raster\nr_stack &lt;- c(mn.2012[[1]], mn.2018[[1]])\n\n# Give layers meaningful names\nnames(r_stack) &lt;- c(\"2012\", \"2018\")\n\n# Plot as facets\nggplot() +\n  tidyterra::geom_spatraster(\n    data = r_stack,\n    use_coltab = FALSE\n  ) +\n  facet_wrap(~lyr, nrow = 1) +\n  tidyterra::scale_fill_coltab(\n    data = r_stack[[1]]\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#scenario-1-online-repository-an-r-package",
+    "href": "content/slides/w11-slides.html#scenario-1-online-repository-an-r-package",
+    "title": "Week 11",
+    "section": "Scenario 1: Online repository + an R package",
+    "text": "Scenario 1: Online repository + an R package\n\nThis is often the easiest workflow: write code that retrieves the data directly from the source.\n\n\nUse the R package to programmatically request the data.\nSome packages save .csv, .tif, or other files in your project.\nLarge downloaded data files generally do not belong in Git version control.\nThe code documents how to retrieve the data again.\n\nFor published analyses, consider archiving the exact data snapshot used so the analysis can be reproduced even if the source changes."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#scenario-2-online-repository-but-no-r-package",
+    "href": "content/slides/w11-slides.html#scenario-2-online-repository-but-no-r-package",
+    "title": "Week 11",
+    "section": "Scenario 2: Online repository, but no R package",
+    "text": "Scenario 2: Online repository, but no R package\n\nDownload the data from the repository and work with it locally as needed.\nDocument the source, version, date accessed, and any filters or selections.\nWhen preparing a publication, move the data to a repository that can be programmatically accessed (for example, Zenodo, Dryad, or Figshare).\nUpdate your scripts to retrieve the archived data from that repository rather than relying on a local directory."
+  },
+  {
+    "objectID": "content/slides/w11-slides.html#scenario-3-data-that-you-collected-yourself",
+    "href": "content/slides/w11-slides.html#scenario-3-data-that-you-collected-yourself",
+    "title": "Week 11",
+    "section": "Scenario 3: Data that you collected yourself",
+    "text": "Scenario 3: Data that you collected yourself\n\nTreat your own data with the same care as data retrieved from an external repository.\n\n\nCompile and preserve the raw data.\nUse code to clean and wrangle the data.\nDeposit the raw data in an online repository when preparing a publication.\nUpdate scripts so they retrieve the archived raw data and then run the cleaning and wrangling workflow.\n\nDon’t deposit only the final cleaned version: preserving the raw data allows others to understand and reproduce the full workflow."
+  },
+  {
+    "objectID": "content/content-index.html",
+    "href": "content/content-index.html",
+    "title": "Overview of lectures and lecture material",
+    "section": "",
+    "text": "Each week the content will be structured with the same headings to provide you with the material needed. The first section (outlined in yellow) will contain the Readings, Questions, and Slides for the week, followed by the online content of the learning & workshop material.\n\nReadings: required and optional readings that are pertinent to the topic covered that week. These will include primary literature, book chapters, websites, and other tidbits that I think provide a solid foundation on the skill sets that we cover each week.\nQuestions: these will be the motivating questions that guide each week’s materials; by the end of the class/workshop for that week, you should be able to answer these and/or use the developed skills to accomplish a certain set of tasks.\nSlides: these are the slides that I will use for the brief mini-lectures for each week for your reference.\n\n\n Download Webpage as PDF\n\n\n Beginning of semester survey",
+    "crumbs": [
+      "Content",
+      "Overview",
+      "Overview of lectures and lecture material"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
     "objectID": "content/slides/w1-slides.html#what-well-cover-this-week",
     "href": "content/slides/w1-slides.html#what-well-cover-this-week",
     "title": "Week 1",
@@ -1206,25 +1542,6 @@
     "title": "Week 1",
     "section": "Making data FAIR",
     "text": "Making data FAIR\n\nTo ensure we are closing the life cycle fully for our data, there are 4 FAIR principles we must follow:\n\n\n\n F: Findable. The first step in (re)using data is to find them. Metadata and data should be easy to find for both humans and computers. Machine-readable metadata are essential for automatic discovery of datasets and services.\n\n\n\n\n A: Accessible. Once the user finds the required data, she/he/they need to know how they can be accessed, possibly including authentication and authorisation.\n\n\n\n\n I: Interoperable. The data usually need to be integrated with other data. In addition, the data need to interoperate with applications or workflows for analysis, storage, and processing.\n\n\n\n\n R: Reusable. The ultimate goal of FAIR is to optimise the reuse of data. To achieve this, metadata and data should be well-described so that they can be replicated and/or combined in different settings."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "About this site"
-  },
-  {
-    "objectID": "content/content-index.html",
-    "href": "content/content-index.html",
-    "title": "Overview of lectures and lecture material",
-    "section": "",
-    "text": "Each week the content will be structured with the same headings to provide you with the material needed. The first section (outlined in yellow) will contain the Readings, Questions, and Slides for the week, followed by the online content of the learning & workshop material.\n\nReadings: required and optional readings that are pertinent to the topic covered that week. These will include primary literature, book chapters, websites, and other tidbits that I think provide a solid foundation on the skill sets that we cover each week.\nQuestions: these will be the motivating questions that guide each week’s materials; by the end of the class/workshop for that week, you should be able to answer these and/or use the developed skills to accomplish a certain set of tasks.\nSlides: these are the slides that I will use for the brief mini-lectures for each week for your reference.\n\n\n Download Webpage as PDF\n\n\n Beginning of semester survey",
-    "crumbs": [
-      "Content",
-      "Overview",
-      "Overview of lectures and lecture material"
-    ]
   },
   {
     "objectID": "content/slides/w3-slides.html#what-well-cover-this-week",
@@ -2245,114 +2562,6 @@
       "Workshops",
       "Module 4: Automation, functions, and scaling",
       "Week 9: Functions and automation"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html",
-    "href": "content/w11-content.html",
-    "title": "Week 11",
-    "section": "",
-    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed\n\n\n\n\n\n\nWhat is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?\n\n\n\n\n Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#readings",
-    "href": "content/w11-content.html#readings",
-    "title": "Week 11",
-    "section": "",
-    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#questionstopics-well-address-this-week",
-    "href": "content/w11-content.html#questionstopics-well-address-this-week",
-    "title": "Week 11",
-    "section": "",
-    "text": "What is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#slides",
-    "href": "content/w11-content.html#slides",
-    "title": "Week 11",
-    "section": "",
-    "text": "Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
-    "href": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
-    "title": "Week 11",
-    "section": "Reading data from the internet: why do it?",
-    "text": "Reading data from the internet: why do it?\nUp until now, we’ve worked almost exclusively with data files that we read into R from our computers (.csv, .txt, .xls, etc.). This is the most traditional way that most folks load data into R for their data analysis and plotting, mostly becuase we often generate the data files ourselves through data collection and transcribing those data into some tabular form. However, many of us may also work with publicly availble data such as species occurrence records, climate data, soil data, land use data, and many other things. Sure, we can go out there, download these data, save them to our computers and then load them in to work on, but this process is a bit inefficient and can set you up for complications, such as:\n\nMoving from dynamic to static data: When we download a dataset, we take a dynamic data source and convert it into a static snapshot on your machine. Any time the data are updated, you’d need to know about this, re-download it, overwrite or duplicate the existing data, and then re-run your analyses. This risks:\n\nmissing data updates and working on out-of-date files\nmessing up the data transfer or losing track of data files\nduplicates (or more) the amount of storage space needed on your machine\nmakes your analyses dependent on local data that collaborators, other researchers need to also download/find and link to your analytical workflow.\n\nDecreases transparency/reproducibility: By manually accessing data on websites and then moving files around, we run the risk of not documenting important steps in the data acquisition process (search parameters, data formats, etc.) that limit the reproducibility and transparency of your project. Unless you write down exactly what you did, someone else may end up getting a totally different set of data to work with and therefore coming to vastly different conclusions.\nImpeding scalability of your work: If you are working with large datasets with hundreds of thousands or millions of records, managing all of these records manually makes scaling your analysis very challenging. The bigger things get, the more difficult it is to directly implement the files into your workflow (i.e., can’t host and track on GitHub, so need to find another place for the data to live long-term).\n\n\n\n\n\n\n\nReproducible code does not necessarily mean reproducible data.\n\n\n\nFor research workflows, I generally recommend downloading and archiving a snapshot of the retrieved data alongside the code, especially for published analyses. This preserves the exact data used in an analysis while retaining the benefits of programmatic acquisition, allowing your or others to re-run your code as data sources are updated.",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
-    "href": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
-    "title": "Week 11",
-    "section": "Getting data from the internet: how do we do it?",
-    "text": "Getting data from the internet: how do we do it?\nThe internet is a vast ocean of data that we can both bathe in, but also drown in. There are a bunch of pre-built tools that help us to access data in a systematic and reproducibile way, and these methods are called application programming interfaces (APIs). APIs are a standardized way for one software application to communicate with another software application and request information or services.\nIn the context of ecological/biological data science, an API allows you to programmatically communicate with an external database or data service to retrieve data directly into your R workflow. Rather than navigating to a website, finding a dataset, downloading a file, and importing it into R, you can use code to send a request to the data provider and receive the requested data directly.\n\nFor us, there are a ton of R packages that enable easy access and navigation of data source APIs so that we can write familiar R code/functions and let the package operate behind the scenes to convert these commands to those interpretable by the API, yielding what we want.\n\n\n\n\n\n\nNote\n\n\n\nAn API and an R package are not the same thing. - API: The interface provided by an external service that allows software to communicate with it. - R package: A collection of R functions that makes interacting with that service easier.",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
-    "href": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
-    "title": "Week 11",
-    "section": "A bestiary of data APIs and R packages to access them",
-    "text": "A bestiary of data APIs and R packages to access them\n\nBiodiversity, species occurrence, and taxonomy\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nrgbif\nGlobal Biodiversity Information Facility (GBIF)\nSpecies occurrence records, taxonomy, collection locations, dates, and metadata\n\n\nspocc\nMultiple biodiversity repositories\nOccurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others\n\n\nrinat\niNaturalist\nCommunity-submitted species observations, observation dates, locations, and identifications\n\n\nauk\neBird\nBird observation records and checklists from eBird data downloads\n\n\nrebird\neBird\nRecent observations, regional observations, hotspots, and species information\n\n\ntaxize\nMultiple taxonomic databases\nTaxonomic name resolution, synonyms, classification, and species names\n\n\nworrms\nWorld Register of Marine Species\nMarine species taxonomy and accepted names\n\n\nrfishbase\nFishBase\nFish taxonomy, traits, ecology, and distribution information\n\n\nrredlist\nIUCN Red List\nConservation status and species threat assessments\n\n\n\n\n\nClimate, weather, and meteorological data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nprism\nOregon PRISM\nGridded rasters for the continental US at 4 different temporal scales: daily, monthly, annual, and 30 year normals\n\n\nnasapower\nNASA POWER\nDaily meteorological data, temperature, precipitation, humidity, solar radiation, and wind\n\n\ndaymetr\nDaymet\nGridded daily weather data for North America, including temperature, precipitation, and vapor pressure\n\n\nrnoaa\nNOAA\nHistorical weather observations, climate station data, and other NOAA datasets\n\n\nMODISTools\nMODIS\nSatellite-derived vegetation indices, land surface temperature, and other remote sensing products\n\n\nphenocamr\nPhenoCam Network\nNear-surface vegetation imagery and derived phenological time series\n\n\ngeodata\nMultiple global environmental datasets\nClimate, elevation, land cover, soils, species distributions, and CMIP6 climate projections\n\n\n\n\n\nHydrology, water quality, and aquatic ecosystems\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\ndataRetrieval\nUSGS and EPA Water Quality Portal\nStreamflow, water levels, groundwater, water quality, and monitoring station metadata\n\n\nrnoaa\nNOAA\nWater-related climate and environmental observations\n\n\nnhdplusTools\nUSGS National Hydrography datasets\nStream networks, watersheds, flowlines, and hydrologic network information\n\n\n\n\n\nLong-term ecological monitoring and research networks\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nlterdatasampler\nNational Ecological Observatory Network (NEON)\nLTER datasets for teaching and data science training\n\n\nneonUtilities\nNational Ecological Observatory Network (NEON)\nInsect surveys, plant communities, soil, microbial communities, aquatic organisms, environmental sensors, and remote sensing\n\n\nrdataone\nDataONE\nEcological datasets from a federation of environmental research data repositories\n\n\npangaear\nPANGAEA\nPublished environmental, geological, oceanographic, and ecological datasets\n\n\nrdryad\nDryad\nResearch datasets associated with published scientific studies\n\n\nMODISTools\nMODIS\nSatellite-derived ecological and environmental observations\n\n\n\n\n\nSoils, land cover, elevation, and spatial environmental data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nsoilDB\nUSDA NRCS soil databases\nSoil properties, soil profiles, horizons, and spatial soil survey information\n\n\nFedData\nMultiple US federal agencies\nElevation, hydrography, soil surveys, land cover, climate, and protected areas\n\n\ngeodata\nMultiple global sources\nElevation, climate, land cover, soil, and species distribution datasets\n\n\nelevatr\nElevation data services\nElevation values and digital elevation models for specified locations\n\n\nrnaturalearth\nNatural Earth\nCountry boundaries, administrative boundaries, and other geographic features\n\n\ncdlTools\nUnited States Department of Agriculture\nCropland Data Layer (CDL); 30m resolution landcover crop map of the contiguous United States\n\n\n\n\n\nPublished research datasets and ecological data repositories\n\n\n\n\n\n\n\n\nR package\nRepository\nWhat it does\n\n\n\n\npangaear\nPANGAEA\nSearch and retrieve published environmental datasets\n\n\nrdryad\nDryad\nSearch for and download datasets associated with publications\n\n\nrdataone\nDataONE\nDiscover, retrieve, and manage data from federated ecological repositories\n\n\nzen4R\nZenodo\nSearch, download, and deposit research datasets\n\n\ndeposits\nR Open Science\nZenodo and FigShare research datasets with common interface\n\n\n\nEach one of these packages has its own specific documentation in how we use it, so there isn’t a single best way to train how to get data from any of these sources. However, we’ll step through a couple of examples from common sources so we can get some practice.",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#worked-data-api-examples",
-    "href": "content/w11-content.html#worked-data-api-examples",
-    "title": "Week 11",
-    "section": "Worked data API examples",
-    "text": "Worked data API examples\n\nOccurrence records of sandhill cranes in North America (Antigone canadensis)\nData Source: GBIF Package: rgbif We’re interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on BLAH (enter your favorite research question here). We’ll ue the rgbif package to get at records (we could also use ebird [auk package]) and many repositories may have overlapping datasets. For simplicity, we’ll just use GBIF:\n\nlibrary(rgbif)\n\nWarning: package 'rgbif' was built under R version 4.5.2\n\nlibrary(tidyverse)\nlibrary(sf)\n\nLinking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE\n\nlibrary(rnaturalearth)\n\nWarning: package 'rnaturalearth' was built under R version 4.5.2\n\n# Start by finding the taxonomic key for sandhill cranes\ntaxonKey &lt;- name_backbone(\"Antigone canadensis\")$usageKey\n\n# Now search GBIF for records of that taxon key, limit to 500 records for brevity\ncrane.df &lt;- occ_search(\n    taxonKey = taxonKey,\n    limit = 500\n)$data |&gt;\n    as_tibble()\n\ncrane.df\n\n# A tibble: 500 × 100\n   key        scientificName  decimalLatitude decimalLongitude issues datasetKey\n   &lt;chr&gt;      &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     \n 1 5938029588 Antigone canad…            41.9            -88.2 cdc,c… 50c9509d-…\n 2 5938036709 Antigone canad…            29.9            -95.9 cdc,c… 50c9509d-…\n 3 5938036902 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n 4 5938040337 Antigone canad…            28.0            -82.4 cdc,c… 50c9509d-…\n 5 5938041557 Antigone canad…            35.2           -107.  cdc,c… 50c9509d-…\n 6 5938043915 Antigone canad…            29.7            -81.5 cdc,c… 50c9509d-…\n 7 5938044736 Antigone canad…            28.0            -80.6 cdc,c… 50c9509d-…\n 8 5938058628 Antigone canad…            28.5            -81.4 cdc,c… 50c9509d-…\n 9 5938066715 Antigone canad…            41.9            -74.0 cdc,c… 50c9509d-…\n10 5938067415 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n# ℹ 490 more rows\n# ℹ 94 more variables: publishingOrgKey &lt;chr&gt;, X.CitizenScience. &lt;chr&gt;,\n#   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,\n#   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,\n#   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, basisOfRecord &lt;chr&gt;,\n#   occurrenceStatus &lt;chr&gt;, taxonKey &lt;int&gt;, kingdomKey &lt;int&gt;, phylumKey &lt;int&gt;,\n#   classKey &lt;int&gt;, orderKey &lt;int&gt;, familyKey &lt;int&gt;, genusKey &lt;int&gt;, …\n\n\nSweet! That was pretty easy. Let’s make a quick map just so see what these records look like and that they’re spatially where we’d expect them to be:\n\n# Make a quick map of where these records occur\nnorth_america &lt;- ne_countries(\n  continent = \"North America\",\n  returnclass = \"sf\"\n)\n\n# Plot occurrence records\nggplot() +\n  geom_sf(\n    data = north_america,\n    fill = \"gray95\",\n    color = \"gray60\",\n    linewidth = 0.3\n  ) +\n  geom_point(\n    data = crane.df,\n    aes(x = decimalLongitude, y = decimalLatitude),\n    color = \"darkorange\",\n    alpha = 0.5,\n    size = 1\n  ) +\n  coord_sf(\n    xlim = c(-170, -50),\n    ylim = c(5, 85)\n  ) +\n  labs(\n    title = \"Sandhill Crane Occurrence Records\",\n    subtitle = \"500 GBIF occurrence records from North America\",\n    x = \"Longitude\",\n    y = \"Latitude\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nUsing occ_search() here is just as an example! Serious research projects should follow the documentation from ROpenSci and use occ_download() which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation here.\n\n\n\n\nMaximum temperatures in North America from 1960-present\nData Source: WorldClim Package: geodata\n\n\nCrop land use of Minnesota in 2012, 2018, and 2024\nData Source: USDA Cropland Data Layer Package: geodata",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
-    ]
-  },
-  {
-    "objectID": "content/w11-content.html#best-practices-for-data-management",
-    "href": "content/w11-content.html#best-practices-for-data-management",
-    "title": "Week 11",
-    "section": "Best practices for data management",
-    "text": "Best practices for data management\n\nI’m using data from an online repository with an R package to access the data API:\nI’m using data from an online repository without an R package to access the data API:\nI’ve collected my own data:",
-    "crumbs": [
-      "Content",
-      "Module 5: Getting data from databases and data management",
-      "Week 11: Databases, web APIs, web-scraping"
     ]
   }
 ]

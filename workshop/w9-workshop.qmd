@@ -49,9 +49,11 @@ Be sure you save the `.csv` in the correct place so that you can access it in yo
 </br>
 
 ## The task for today
-Today, we'll walk through 4 different examples of using functions and iterating. 
+
+Today, we'll walk through 4 different examples of using functions and iterating.
 
 ### 1. Build a vector function to calculate sampling rates
+
 You are comparing insect abundance across sampling locations, but sampling effort differs among sites. You want to calculate a standardized catch rate (insects per trap-day).
 
 **Task:** Write a function called `calculate_rate()` that takes two numeric vectors:
@@ -63,16 +65,17 @@ It should return the number of insects captured per trap-day.
 
 **Data description:** `exercise-1.csv`
 
-| Column | Description |
-|---|---|
-| `site` | Habitat/site category |
-| `trap_id` | Unique trap identifier within the site |
-| `count` | Number of insects captured |
+| Column      | Description                                   |
+|-------------|-----------------------------------------------|
+| `site`      | Habitat/site category                         |
+| `trap_id`   | Unique trap identifier within the site        |
+| `count`     | Number of insects captured                    |
 | `trap_days` | Number of trap-days represented by the sample |
 
 </br>
 
 ### 2. Build a data frame function to summarize ecological data
+
 You have a dataset of bird observations collected across multiple habitats and want to summarize abundance and species richness for each habitat.
 
 **Task:** Write a function called `summarize_habitat()` that:
@@ -86,7 +89,7 @@ You have a dataset of bird observations collected across multiple habitats and w
 **Data description:** `exercise-2.csv`
 
 | Column | Description |
-|---|---|
+|------------------------------------|------------------------------------|
 | `site` | Bird survey site identifier |
 | `habitat` | Habitat type |
 | `visit` | Visit number at the site |
@@ -97,6 +100,7 @@ You have a dataset of bird observations collected across multiple habitats and w
 </br>
 
 ### 3. Build a plotting function to automate exploratory data analysis
+
 You are conducting exploratory data analysis and repeatedly generating scatterplots to examine relationships between environmental variables and insect abundance.
 
 **Task:** Write a function called `plot_relationship()` that:
@@ -109,15 +113,15 @@ You are conducting exploratory data analysis and repeatedly generating scatterpl
 
 **Data description:** `exercise-3.csv`
 
-| Column | Description |
-|---|---|
-| `sample_id` | Unique sample identifier |
-| `habitat` | Habitat type |
-| `temperature_c` | Temperature in degrees Celsius |
-| `humidity_percent` | Relative humidity (%) |
-| `abundance` | Number of insects observed in the sample |
+| Column             | Description                              |
+|--------------------|------------------------------------------|
+| `sample_id`        | Unique sample identifier                 |
+| `habitat`          | Habitat type                             |
+| `temperature_c`    | Temperature in degrees Celsius           |
+| `humidity_percent` | Relative humidity (%)                    |
+| `abundance`        | Number of insects observed in the sample |
 
-:::{.callout-important}
+::: callout-important
 Rembember what we discussed during data visualization weeks! Make sure your plots are aesthetically considered and contain the necessary information to be informative.
 :::
 
@@ -125,16 +129,16 @@ Rembember what we discussed during data visualization weeks! Make sure your plot
 
 ### 4. Build a file-processing function to read and combine multiple datasets
 
-**Data description:**  `Site_XX_survey.csv` <-- 5 files total
+**Data description:** `Site_XX_survey.csv` \<-- 5 files total
 
-| Column | Description |
-|---|---|
-| `sample_date` | Date of sample |
-| `trap_id` | Trap identifier |
-| `taxon` | Broad insect/arthropod group |
-| `count` | Number captured in the sample |
+| Column        | Description                   |
+|---------------|-------------------------------|
+| `sample_date` | Date of sample                |
+| `trap_id`     | Trap identifier               |
+| `taxon`       | Broad insect/arthropod group  |
+| `count`       | Number captured in the sample |
 
-This one is a bit more challenging, and I encourge folks to work together to solve it. 
+This one is a bit more challenging, and I encourge folks to work together to solve it.
 
 **Task:** Write a function called `read_survey()` that:
 

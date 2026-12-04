@@ -1,0 +1,390 @@
+---
+title: "Week 11"
+subtitle: "Online Data Repos and Data APIs"
+# author: "Jeremy Hemberger"
+date: last-modified
+date-format: long
+format:
+  revealjs:
+    output-file: w11-slides.html
+    theme: ["simple", "slide_styles/slide-styles.scss"]
+    smaller: true
+    slide-number: c/t
+    chalkboard:
+      buttons: true
+    preview-links: auto
+    auto-stretch: false
+    transition: fade
+    transition-speed: slow
+    scrollable: true
+    logo: /media/ent-3927-header.png
+    css: ["default", "slide_styles/slide-styles.scss"]
+---
+
+# Online data repositories and data APIs {.bkrd-color-1}
+
+## Where does our data live?
+
+::: box-1-list
+So far, we've worked mostly with files that we read into R from our own computers.
+:::
+
+- `.csv`, `.txt`, `.xls`, and other files are familiar and useful.
+- Many ecological projects also rely on publicly available data:
+  - Species occurrence records
+  - Climate and weather
+  - Soil and land cover
+  - Hydrology and water quality
+  - Remote sensing and long-term monitoring
+
+Today: how can we access these data more systematically—and make our workflows easier to reproduce?
+
+## Reading data from the internet: why do it?
+::: box-1-list
+Downloading a file manually turns a **dynamic data source** into a **static snapshot** on your computer.
+:::
+
+That can create several complications:
+
+- **Out-of-date data:** you may not know when the source has been updated.
+- **File management:** downloads can be misplaced, duplicated, or overwritten.
+- **Storage:** large datasets can consume substantial local storage.
+- **Collaboration:** collaborators must locate, download, and link the same files.
+- **Reproducibility:** manual search and download steps may not be documented.
+
+## Manual downloads can limit transparency and scale
+
+::: box-1-list
+When data acquisition happens outside the code, important decisions can be difficult to reconstruct.
+:::
+
+- Search terms and filters may not be recorded.
+- Different people may download different versions or subsets.
+- Manually managing hundreds of thousands or millions of records does not scale well.
+- Large files often cannot be tracked directly in GitHub.
+
+::: callout-important
+**Reproducible code does not necessarily mean reproducible data.**
+
+For research workflows, consider downloading and archiving a snapshot of retrieved data alongside the code—especially for published analyses. This preserves the exact data used while retaining the benefits of programmatic acquisition.
+:::
+
+# What is a data API? {.bkrd-color-2}
+
+## Getting data from the internet: how?
+
+::: box-2-list
+An **application programming interface (API)** is a standardized way for one software application to communicate with another application and request information or services.
+:::
+
+In ecological and biological data science, an API lets us programmatically communicate with an external database or data service and retrieve requested information directly into an R workflow.
+
+Instead of:
+
+1.  Navigating to a website
+2.  Finding a dataset
+3.  Downloading a file
+4.  Importing that file into R
+
+...we can write code that sends a request to the data provider.
+
+![](content_media/w11/api-concept.png){fig-align="center" width="78%"}
+
+## An API and an R package are not the same thing
+
+::: callout-note
+- **API:** the interface provided by an external service that allows software to communicate with it.
+- **R package:** a collection of R functions that makes interacting with that service easier.
+:::
+
+Many R packages provide familiar functions that translate our requests into the format expected by an API.
+
+The package handles much of the communication behind the scenes.
+
+## A bestiary of ecological data APIs
+
+There are R packages for accessing many kinds of ecological and environmental data.
+
+- Biodiversity, species occurrence, and taxonomy
+- Climate, weather, and meteorological data
+- Hydrology, water quality, and aquatic ecosystems
+- Long-term ecological monitoring
+- Soils, land cover, elevation, and spatial data
+- Published research datasets and repositories
+
+The following slides are a starting point—not an exhaustive list.
+
+## Biodiversity, species occurrence, and taxonomy
+
+| R package | Data source | What we can retrieve |
+|:-----------------------|:-----------------------|:-----------------------|
+| `rgbif` | GBIF | Species occurrences, taxonomy, locations, dates, metadata |
+| `spocc` | Multiple repositories | Occurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others |
+| `rinat` | iNaturalist | Community observations, dates, locations, identifications |
+| `auk` | eBird | Bird observations and checklists from eBird data downloads |
+| `rebird` | eBird | Recent and regional observations, hotspots, species information |
+| `taxize` | Multiple databases | Taxonomic name resolution, synonyms, classification |
+| `worrms` | WoRMS | Marine species taxonomy and accepted names |
+| `rfishbase` | FishBase | Fish taxonomy, traits, ecology, distributions |
+| `rredlist` | IUCN Red List | Conservation status and threat assessments |
+
+## Climate, weather, and meteorological data
+
+| R package | Data source | What we can retrieve |
+|:-----------------------|:-----------------------|:-----------------------|
+| `prism` | Oregon PRISM | Gridded US climate data: daily, monthly, annual, and 30-year normals |
+| `nasapower` | NASA POWER | Daily temperature, precipitation, humidity, solar radiation, wind |
+| `daymetr` | Daymet | Gridded daily weather data for North America |
+| `rnoaa` | NOAA | Historical weather observations and climate station data |
+| `MODISTools` | MODIS | Vegetation indices, land surface temperature, remote sensing products |
+| `phenocamr` | PhenoCam Network | Near-surface vegetation imagery and phenological time series |
+| `geodata` | Multiple sources | Climate, elevation, land cover, soils, species distributions, CMIP6 projections |
+
+## Hydrology and long-term ecological monitoring
+
+| R package | Data source | What we can retrieve |
+|:-----------------------|:-----------------------|:-----------------------|
+| `dataRetrieval` | USGS and EPA Water Quality Portal | Streamflow, water levels, groundwater, water quality, station metadata |
+| `nhdplusTools` | USGS National Hydrography datasets | Stream networks, watersheds, flowlines, hydrologic networks |
+| `lterdatasampler` | LTER | Teaching datasets for ecological data science |
+| `neonUtilities` | NEON | Insect surveys, plant communities, soils, microbes, aquatic organisms, sensors, remote sensing |
+| `rdataone` | DataONE | Ecological datasets from federated environmental repositories |
+
+## Soils, land cover, elevation, and spatial data
+
+| R package | Data source | What we can retrieve |
+|:-----------------------|:-----------------------|:-----------------------|
+| `soilDB` | USDA NRCS | Soil properties, profiles, horizons, soil survey information |
+| `FedData` | Multiple US federal agencies | Elevation, hydrography, soils, land cover, climate, protected areas |
+| `geodata` | Multiple global sources | Elevation, climate, land cover, soils, species distributions |
+| `elevatr` | Elevation data services | Elevation values and digital elevation models |
+| `rnaturalearth` | Natural Earth | Country and administrative boundaries |
+| `cdlTools` | USDA | Cropland Data Layer; 30 m crop/land-cover map for the contiguous US |
+
+## Published research datasets and repositories
+
+| R package | Repository | What it does |
+|:-----------------------|:-----------------------|:-----------------------|
+| `pangaear` | PANGAEA | Search and retrieve published environmental datasets |
+| `rdryad` | Dryad | Search for and download datasets associated with publications |
+| `rdataone` | DataONE | Discover and retrieve data from federated repositories |
+| `zen4R` | Zenodo | Search, download, and deposit research datasets |
+| `deposits` | R Open Science | Common interface to Zenodo and Figshare |
+
+::: callout-tip
+Each package has its own documentation and conventions. There is no single way to interact with every data source—but the general workflow is similar.
+:::
+
+# Worked data API examples {.bkrd-color-3}
+
+## Example 1: Sandhill crane occurrence records
+
+**Data source:** Global Biodiversity Information Facility (GBIF)\
+**R package:** [`rgbif`](https://github.com/ropensci/rgbif)
+
+Research question: retrieve historical occurrence records for sandhill cranes (*Antigone canadensis*) to explore their distribution across North America.
+
+Other repositories (for example, eBird) may contain overlapping records. We'll use GBIF for this example.
+
+## Find the taxon and request occurrence records
+
+```{r echo=TRUE}
+library(rgbif)
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+
+# Find the taxonomic key for sandhill cranes
+taxonKey <- name_backbone("Antigone canadensis")$usageKey
+
+# Search GBIF for records associated with that taxon key
+# Limit to 500 records here for brevity
+crane.df <- occ_search(
+  taxonKey = taxonKey,
+  limit = 500
+)$data |>
+  as_tibble()
+```
+
+## Find the taxon and request occurrence records
+```{r}
+crane.df
+```
+
+The request returns a data frame of occurrence records, including fields such as coordinates, dates, and record metadata.
+
+## Map the occurrence records
+
+```{r echo=TRUE}
+# Get North American country boundaries
+north_america <- ne_countries(
+  continent = "North America",
+  returnclass = "sf"
+)
+
+# Plot the occurrence records
+crane.plot <- ggplot() +
+  geom_sf(
+    data = north_america,
+    fill = "gray95",
+    color = "gray60",
+    linewidth = 0.3
+  ) +
+  geom_point(
+    data = crane.df,
+    aes(x = decimalLongitude, y = decimalLatitude),
+    color = "darkorange",
+    alpha = 0.5,
+    size = 1
+  ) +
+  coord_sf(
+    xlim = c(-170, -50),
+    ylim = c(5, 85)
+  ) +
+  labs(
+    title = "Sandhill Crane Occurrence Records",
+    subtitle = "500 GBIF occurrence records from North America",
+    x = "Longitude",
+    y = "Latitude"
+  ) +
+  theme_minimal()
+```
+
+## Map the occurrence records
+```{r}
+crane.plot
+```
+
+## A note about GBIF downloads
+
+::: callout-important
+Using `occ_search()` here is just an example.
+
+For serious research projects, follow the `rgbif` documentation and use `occ_download()`. It requires credentials and creates DOI records for downloaded datasets, which further supports reproducibility.
+
+See the [`rgbif` documentation](https://docs.ropensci.org/rgbif/).
+:::
+
+## Example 2: Average annual maximum temperature
+
+**Data source:** WorldClim\
+**R package:** [`geodata`](https://github.com/rspatial/geodata)
+
+Goal: retrieve historical average annual maximum temperature for the 30° × 30° tile that includes the Twin Cities.
+
+```{r}
+#| echo: true
+#| messages: false
+#| eval: false
+
+library(tidyverse)
+library(geodata)
+library(terra)
+library(tidyterra)
+
+usa.tmax <- worldclim_tile(
+  var = "tmax",
+  lon = -93.2,
+  lat = 44.98,
+  path = "content_data/w11/"
+)
+
+ggplot() +
+  geom_spatraster(data = usa.tmax) +
+  scale_fill_whitebox_c(palette = "muted") +
+  labs(title = "tmax", fill = "°C") +
+  theme_minimal()
+```
+
+![](../content_media/w11/tmax.png){fig-align="center" width="78%"}
+
+## Example 3: Minnesota crop land use in 2012 and 2018
+
+**Data source:** USDA Cropland Data Layer (CDL)\
+**R package:** [`cdlTools`](https://github.com/ropensci/cdlTools)
+
+Goal: retrieve land-cover rasters for Minnesota for two years and compare how crop acreage has changed.
+
+```{r}
+#| echo: true
+#| messages: false
+#| eval: false
+
+library(tidyverse)
+library(cdlTools)
+library(terra)
+library(tidyterra)
+
+getCDL(
+  x = "Minnesota",
+  year = c(2012, 2018),
+  returnType = "terra",
+  location = "content_data/w11/"
+)
+
+mn.2012 <- rast("content_data/w11/CDL_2012_27.tif")
+mn.2018 <- rast("content_data/w11/CDL_2018_27.tif")
+```
+
+## Stack the rasters and compare years
+
+```{r}
+#| echo: true
+#| messages: false
+#| eval: false
+
+# Combine the first layer from each raster
+r_stack <- c(mn.2012[[1]], mn.2018[[1]])
+
+# Give layers meaningful names
+names(r_stack) <- c("2012", "2018")
+
+# Plot as facets
+ggplot() +
+  tidyterra::geom_spatraster(
+    data = r_stack,
+    use_coltab = FALSE
+  ) +
+  facet_wrap(~lyr, nrow = 1) +
+  tidyterra::scale_fill_coltab(
+    data = r_stack[[1]]
+  ) +
+  theme_minimal()
+```
+
+![](../content_media/w11/cdl.png){fig-align="center" width="90%"}
+
+# Best practices for data management {.bkrd-color-4}
+
+## Scenario 1: Online repository + an R package
+
+::: box-4-list
+This is often the easiest workflow: write code that retrieves the data directly from the source.
+:::
+
+- Use the R package to programmatically request the data.
+- Some packages save `.csv`, `.tif`, or other files in your project.
+- Large downloaded data files generally do not belong in Git version control.
+- The code documents how to retrieve the data again.
+
+For published analyses, consider archiving the exact data snapshot used so the analysis can be reproduced even if the source changes.
+
+## Scenario 2: Online repository, but no R package
+
+- Download the data from the repository and work with it locally as needed.
+- Document the source, version, date accessed, and any filters or selections.
+- When preparing a publication, move the data to a repository that can be programmatically accessed (for example, Zenodo, Dryad, or Figshare).
+- Update your scripts to retrieve the archived data from that repository rather than relying on a local directory.
+
+## Scenario 3: Data that you collected yourself
+
+::: box-4-list
+Treat your own data with the same care as data retrieved from an external repository.
+:::
+
+1.  Compile and preserve the raw data.
+2.  Use code to clean and wrangle the data.
+3.  Deposit the **raw data** in an online repository when preparing a publication.
+4.  Update scripts so they retrieve the archived raw data and then run the cleaning and wrangling workflow.
+
+Don't deposit only the final cleaned version: preserving the raw data allows others to understand and reproduce the full workflow.

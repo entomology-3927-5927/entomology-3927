@@ -1,0 +1,62 @@
+---
+title: "Workshop 11: Online Data Repos and Data APIs"
+subtitle: "Entomology 3927 - Fall 2026"
+author: Jeremy Hemberger
+date: last-modified
+date-format: long
+engine: knitr
+toc: true
+format:
+  live-html:
+    theme: 
+    - ../styles.scss
+    highlight-style: ayu
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: content-callout1
+## Frontmatter
+
+**Due date for workshop materials**
+
+You will need to commit and push your workshop files and create your peer review issue and tag your reviewer by **23:59 Tuesday, December 8th** so that your peer reviewer has two full days to review your code and respond. The issue should have the peer reviewer response by **Friday, December 11th at 12:00**.
+:::
+
+</br>
+
+## 📦 Packages we'll need for today
+
+Be sure to install these packages (`install.packages()`) if you don't already have them.
+
+```{r eval=FALSE, message=FALSE}
+library(tidyverse)
+library(janitor)
+library(rgbif)
+library(rnaturalearth)
+```
+
+</br>
+
+## The task for today
+
+Today, we have two exercises to do. The first is a more structured task of acccessing occurrence records in GBIF doing some basic plotting and data summarizations. The second is an open-ended exercise where you can pick any of the data API packages disucssed/presented in the content for this week and work to generate a small example dataset. 
+
+### Task 1: GBIF records
+Choose your favorite North American species (could be plant, animal, fungi, etc.) and use GBIF to retrieve occurrence records, summarize the data, and build a map.
+
+Required tasks:
+
+1. Look up your species in the GBIF taxonomic backbone.
+2. Retrieve up to 10,000 occurrence records with geographic coordinates.
+3. Summarize records by year and month. Visualize this with a plot(s).
+4. Identify the five states with the most records.
+5. Create a map showing the geographic distribution of records (see code from example for help)
+6. Write 2–3 sentences describing the patterns you observe.
+
+### Task 2: Explore a data API package
+Choose any of the data packages that we mentioned during the lecture (Except those for which we've already seen examples) and explore it! Read the documentation, and do your best to generate a small research dataset. Write up what the dataset is in 4-5 sentences and suggest some possible research questions that could be addressed using these data. 
+
+:::{.callout-important}
+Keep in mind that you may be downloading a lot of data here, and that you shouldn't be trying to track or push these data using Git or GitHub (you'll get an error with files above a certain size). Use your `.gitignore` to ensure any downloaded datasets in your `data` folders aren't tracked.
+:::

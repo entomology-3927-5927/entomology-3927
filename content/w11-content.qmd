@@ -151,8 +151,10 @@ Each one of these packages has its own specific documentation in how we use it, 
 ## Worked data API examples
 
 ### Occurrence records of sandhill cranes in North America (*Antigone canadensis*)
-**Data Source:** GBIF
+
+**Data Source:** GBIF </br>
 **Package:** [`rgbif`](https://github.com/ropensci/rgbif)
+
 We're interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on `BLAH` (enter your favorite research question here). We'll ue the `rgbif` package to get at records (we could also use ebird [`auk` package]) and many repositories may have overlapping datasets. For simplicity, we'll just use GBIF: 
 
 ```{r}
@@ -216,16 +218,92 @@ ggplot() +
 Using `occ_search()` here is just as an example! Serious research projects should follow the documentation from ROpenSci and use `occ_download()` which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation [here](https://docs.ropensci.org/rgbif/). 
 :::
 
-### Maximum temperatures in North America from 1960-present
-**Data Source:** WorldClim
+### Average annual maximum temperatures in North America from 1960-present
+
+**Data Source:** WorldClim </br>
 **Package:** [`geodata`](https://github.com/rspatial/geodata)
 
-### Crop land use of Minnesota in 2012, 2018, and 2024
-**Data Source:** USDA Cropland Data Layer
+We're interested in accessing all the historical average annual maximum temperature in North America, specifically the 30°x30° tile that includes the Twin Cities. 
+
+```{r}
+#| echo: true
+#| messages: false
+#| eval: false
+library(tidyverse)
+library(geodata)
+library(terra)
+library(tidyterra)
+
+usa.tmax <- worldclim_tile(
+  var = "tmax",
+  lon = -93.2,
+  lat = 44.98,
+  path = "content_data/w11/"
+)
+
+ggplot() +
+  geom_spatraster(data = usa.tmax) +
+  scale_fill_whitebox_c(palette = "muted") +
+  labs(title = "tmax", fill = "°C") +
+  theme_minimal()
+```
+![](content_media/w11/tmax.png)
+
+### Crop land use of Minnesota in 2012, 2018
+
+**Data Source:** USDA Cropland Data Layer  </br>
 **Package:** [`geodata`](https://github.com/rspatial/geodata)
+
+We want to get the land use rasters for cropland for the state of Minnesota for two years to compare how the acreage of corn has changed. 
+
+```{r}
+#| echo: true
+#| messages: false
+#| eval: false
+
+library(tidyverse)
+library(cdlTools)
+library(terra)
+library(tidyterra)
+
+getCDL(
+  x = "Minnesota",
+  year = c(2012, 2018),
+  returnType = 'terra',
+  location = "content_data/w11/"
+)
+
+mn.2012 <- rast("content_data/w11/CDL_2012_27.tif")
+mn.2018 <- rast("content_data/w11/CDL_2018_27.tif")
+
+# Combine three rasters into one SpatRaster
+r_stack <- c(mn.2012[[1]], mn.2018[[1]])
+
+# Give layers meaningful names
+names(r_stack) <- c("2012", "2018")
+
+# Plot as facets
+ggplot() +
+  tidyterra::geom_spatraster(
+    data = r_stack,
+    use_coltab = FALSE
+  ) +
+  facet_wrap(~lyr, nrow = 1) +
+  tidyterra::scale_fill_coltab(
+    data = r_stack[[1]]
+  ) +
+  theme_minimal()
+```
+
+![](content_media/w11/cdl.png)
 
 ## Best practices for data management
 
-1. **I'm using data from an online repository *with* an R package to access the data API:**
-2. **I'm using data from an online repository *without* an R package to access the data API:**
-3. **I've collected my own data:**
+### 1. I'm using data from an online repository *with* an R package to access the data API:
+This is the easiest way. Here, we can code our data downloads directly using the R package (as with our three examples above!). Some of these will store `.csv` or `.tif` objects in our directories, but we don't need to bother tracking these with git or commiting them because (1) they're way too big, and (2), those data sources are re-built accurately from the code that we wrote to download them!
+
+### 2. I'm using data from an online repository *without* an R package to access the data API:
+Here, my recommendation is to download the data from your online repository and then work on it as needed for your analyses. When you're done (i.e., publishing paper with these data), you should move the data to an online data repository that can be programmatically accessed (e.g., Zenodo, Data Dryad, Figshare) and update your scripts such that they pull the data from the repository and not from a local directory. 
+
+### 3. I've collected my own data:
+Here, my recommendation bascially the same as 2. Compile and programmatically clean and wrangle your data. When you're done (i.e., publishing paper with these data), you should move the RAW data to an online data repository that can be programmatically accessed (e.g., Zenodo, Data Dryad, Figshare) and update your scripts such that they pull the data from the repository and not from a local directory. That is, you "download" your raw data from the repo and then run your cleaning and wrangling scripts. Don't just upload the final cleaned versions
