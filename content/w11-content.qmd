@@ -28,9 +28,9 @@ format:
 
 ## Slides
 
-[{{< fa up-right-from-square >}} Open slides in full screen mode](slides/w8-slides.html){.btn .btn-primary role="button"} [{{< fa file-pdf >}} Download slides as a PDF](slides/w8-slides.html?print-pdf){.btn .btn-primary role="button"}
+[{{< fa up-right-from-square >}} Open slides in full screen mode](slides/w11-slides.html){.btn .btn-primary role="button"} [{{< fa file-pdf >}} Download slides as a PDF](slides/w11-slides.html?print-pdf){.btn .btn-primary role="button"}
 
-<iframe src="slides/w8-slides.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;">
+<iframe src="slides/w11-slides.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;">
 
 </iframe>
 
