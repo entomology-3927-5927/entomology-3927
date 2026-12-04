@@ -2246,5 +2246,113 @@
       "Module 4: Automation, functions, and scaling",
       "Week 9: Functions and automation"
     ]
+  },
+  {
+    "objectID": "content/w11-content.html",
+    "href": "content/w11-content.html",
+    "title": "Week 11",
+    "section": "",
+    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed\n\n\n\n\n\n\nWhat is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?\n\n\n\n\n Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#readings",
+    "href": "content/w11-content.html#readings",
+    "title": "Week 11",
+    "section": "",
+    "text": "R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data\n R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping\n\n\n\n\n Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops\n Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#questionstopics-well-address-this-week",
+    "href": "content/w11-content.html#questionstopics-well-address-this-week",
+    "title": "Week 11",
+    "section": "",
+    "text": "What is a data API?\nLocal vs network (or online) storage of data files\nWhat are some best practices for ensuring project data are accessible?",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#slides",
+    "href": "content/w11-content.html#slides",
+    "title": "Week 11",
+    "section": "",
+    "text": "Open slides in full screen mode  Download slides as a PDF\n\n\n\n\n\n\n\n\nTip\n\n\n\nTip: If you type ? (or shift + /) while going through the slides, you can see a list of special slide-specific commands.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
+    "href": "content/w11-content.html#reading-data-from-the-internet-why-do-it",
+    "title": "Week 11",
+    "section": "Reading data from the internet: why do it?",
+    "text": "Reading data from the internet: why do it?\nUp until now, we’ve worked almost exclusively with data files that we read into R from our computers (.csv, .txt, .xls, etc.). This is the most traditional way that most folks load data into R for their data analysis and plotting, mostly becuase we often generate the data files ourselves through data collection and transcribing those data into some tabular form. However, many of us may also work with publicly availble data such as species occurrence records, climate data, soil data, land use data, and many other things. Sure, we can go out there, download these data, save them to our computers and then load them in to work on, but this process is a bit inefficient and can set you up for complications, such as:\n\nMoving from dynamic to static data: When we download a dataset, we take a dynamic data source and convert it into a static snapshot on your machine. Any time the data are updated, you’d need to know about this, re-download it, overwrite or duplicate the existing data, and then re-run your analyses. This risks:\n\nmissing data updates and working on out-of-date files\nmessing up the data transfer or losing track of data files\nduplicates (or more) the amount of storage space needed on your machine\nmakes your analyses dependent on local data that collaborators, other researchers need to also download/find and link to your analytical workflow.\n\nDecreases transparency/reproducibility: By manually accessing data on websites and then moving files around, we run the risk of not documenting important steps in the data acquisition process (search parameters, data formats, etc.) that limit the reproducibility and transparency of your project. Unless you write down exactly what you did, someone else may end up getting a totally different set of data to work with and therefore coming to vastly different conclusions.\nImpeding scalability of your work: If you are working with large datasets with hundreds of thousands or millions of records, managing all of these records manually makes scaling your analysis very challenging. The bigger things get, the more difficult it is to directly implement the files into your workflow (i.e., can’t host and track on GitHub, so need to find another place for the data to live long-term).\n\n\n\n\n\n\n\nReproducible code does not necessarily mean reproducible data.\n\n\n\nFor research workflows, I generally recommend downloading and archiving a snapshot of the retrieved data alongside the code, especially for published analyses. This preserves the exact data used in an analysis while retaining the benefits of programmatic acquisition, allowing your or others to re-run your code as data sources are updated.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
+    "href": "content/w11-content.html#getting-data-from-the-internet-how-do-we-do-it",
+    "title": "Week 11",
+    "section": "Getting data from the internet: how do we do it?",
+    "text": "Getting data from the internet: how do we do it?\nThe internet is a vast ocean of data that we can both bathe in, but also drown in. There are a bunch of pre-built tools that help us to access data in a systematic and reproducibile way, and these methods are called application programming interfaces (APIs). APIs are a standardized way for one software application to communicate with another software application and request information or services.\nIn the context of ecological/biological data science, an API allows you to programmatically communicate with an external database or data service to retrieve data directly into your R workflow. Rather than navigating to a website, finding a dataset, downloading a file, and importing it into R, you can use code to send a request to the data provider and receive the requested data directly.\n\nFor us, there are a ton of R packages that enable easy access and navigation of data source APIs so that we can write familiar R code/functions and let the package operate behind the scenes to convert these commands to those interpretable by the API, yielding what we want.\n\n\n\n\n\n\nNote\n\n\n\nAn API and an R package are not the same thing. - API: The interface provided by an external service that allows software to communicate with it. - R package: A collection of R functions that makes interacting with that service easier.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
+    "href": "content/w11-content.html#a-bestiary-of-data-apis-and-r-packages-to-access-them",
+    "title": "Week 11",
+    "section": "A bestiary of data APIs and R packages to access them",
+    "text": "A bestiary of data APIs and R packages to access them\n\nBiodiversity, species occurrence, and taxonomy\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nrgbif\nGlobal Biodiversity Information Facility (GBIF)\nSpecies occurrence records, taxonomy, collection locations, dates, and metadata\n\n\nspocc\nMultiple biodiversity repositories\nOccurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others\n\n\nrinat\niNaturalist\nCommunity-submitted species observations, observation dates, locations, and identifications\n\n\nauk\neBird\nBird observation records and checklists from eBird data downloads\n\n\nrebird\neBird\nRecent observations, regional observations, hotspots, and species information\n\n\ntaxize\nMultiple taxonomic databases\nTaxonomic name resolution, synonyms, classification, and species names\n\n\nworrms\nWorld Register of Marine Species\nMarine species taxonomy and accepted names\n\n\nrfishbase\nFishBase\nFish taxonomy, traits, ecology, and distribution information\n\n\nrredlist\nIUCN Red List\nConservation status and species threat assessments\n\n\n\n\n\nClimate, weather, and meteorological data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nprism\nOregon PRISM\nGridded rasters for the continental US at 4 different temporal scales: daily, monthly, annual, and 30 year normals\n\n\nnasapower\nNASA POWER\nDaily meteorological data, temperature, precipitation, humidity, solar radiation, and wind\n\n\ndaymetr\nDaymet\nGridded daily weather data for North America, including temperature, precipitation, and vapor pressure\n\n\nrnoaa\nNOAA\nHistorical weather observations, climate station data, and other NOAA datasets\n\n\nMODISTools\nMODIS\nSatellite-derived vegetation indices, land surface temperature, and other remote sensing products\n\n\nphenocamr\nPhenoCam Network\nNear-surface vegetation imagery and derived phenological time series\n\n\ngeodata\nMultiple global environmental datasets\nClimate, elevation, land cover, soils, species distributions, and CMIP6 climate projections\n\n\n\n\n\nHydrology, water quality, and aquatic ecosystems\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\ndataRetrieval\nUSGS and EPA Water Quality Portal\nStreamflow, water levels, groundwater, water quality, and monitoring station metadata\n\n\nrnoaa\nNOAA\nWater-related climate and environmental observations\n\n\nnhdplusTools\nUSGS National Hydrography datasets\nStream networks, watersheds, flowlines, and hydrologic network information\n\n\n\n\n\nLong-term ecological monitoring and research networks\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nlterdatasampler\nNational Ecological Observatory Network (NEON)\nLTER datasets for teaching and data science training\n\n\nneonUtilities\nNational Ecological Observatory Network (NEON)\nInsect surveys, plant communities, soil, microbial communities, aquatic organisms, environmental sensors, and remote sensing\n\n\nrdataone\nDataONE\nEcological datasets from a federation of environmental research data repositories\n\n\npangaear\nPANGAEA\nPublished environmental, geological, oceanographic, and ecological datasets\n\n\nrdryad\nDryad\nResearch datasets associated with published scientific studies\n\n\nMODISTools\nMODIS\nSatellite-derived ecological and environmental observations\n\n\n\n\n\nSoils, land cover, elevation, and spatial environmental data\n\n\n\n\n\n\n\n\nR package\nData source\nWhat we can retrieve\n\n\n\n\nsoilDB\nUSDA NRCS soil databases\nSoil properties, soil profiles, horizons, and spatial soil survey information\n\n\nFedData\nMultiple US federal agencies\nElevation, hydrography, soil surveys, land cover, climate, and protected areas\n\n\ngeodata\nMultiple global sources\nElevation, climate, land cover, soil, and species distribution datasets\n\n\nelevatr\nElevation data services\nElevation values and digital elevation models for specified locations\n\n\nrnaturalearth\nNatural Earth\nCountry boundaries, administrative boundaries, and other geographic features\n\n\ncdlTools\nUnited States Department of Agriculture\nCropland Data Layer (CDL); 30m resolution landcover crop map of the contiguous United States\n\n\n\n\n\nPublished research datasets and ecological data repositories\n\n\n\n\n\n\n\n\nR package\nRepository\nWhat it does\n\n\n\n\npangaear\nPANGAEA\nSearch and retrieve published environmental datasets\n\n\nrdryad\nDryad\nSearch for and download datasets associated with publications\n\n\nrdataone\nDataONE\nDiscover, retrieve, and manage data from federated ecological repositories\n\n\nzen4R\nZenodo\nSearch, download, and deposit research datasets\n\n\ndeposits\nR Open Science\nZenodo and FigShare research datasets with common interface\n\n\n\nEach one of these packages has its own specific documentation in how we use it, so there isn’t a single best way to train how to get data from any of these sources. However, we’ll step through a couple of examples from common sources so we can get some practice.",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#worked-data-api-examples",
+    "href": "content/w11-content.html#worked-data-api-examples",
+    "title": "Week 11",
+    "section": "Worked data API examples",
+    "text": "Worked data API examples\n\nOccurrence records of sandhill cranes in North America (Antigone canadensis)\nData Source: GBIF Package: rgbif We’re interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on BLAH (enter your favorite research question here). We’ll ue the rgbif package to get at records (we could also use ebird [auk package]) and many repositories may have overlapping datasets. For simplicity, we’ll just use GBIF:\n\nlibrary(rgbif)\n\nWarning: package 'rgbif' was built under R version 4.5.2\n\nlibrary(tidyverse)\nlibrary(sf)\n\nLinking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE\n\nlibrary(rnaturalearth)\n\nWarning: package 'rnaturalearth' was built under R version 4.5.2\n\n# Start by finding the taxonomic key for sandhill cranes\ntaxonKey &lt;- name_backbone(\"Antigone canadensis\")$usageKey\n\n# Now search GBIF for records of that taxon key, limit to 500 records for brevity\ncrane.df &lt;- occ_search(\n    taxonKey = taxonKey,\n    limit = 500\n)$data |&gt;\n    as_tibble()\n\ncrane.df\n\n# A tibble: 500 × 100\n   key        scientificName  decimalLatitude decimalLongitude issues datasetKey\n   &lt;chr&gt;      &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     \n 1 5938029588 Antigone canad…            41.9            -88.2 cdc,c… 50c9509d-…\n 2 5938036709 Antigone canad…            29.9            -95.9 cdc,c… 50c9509d-…\n 3 5938036902 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n 4 5938040337 Antigone canad…            28.0            -82.4 cdc,c… 50c9509d-…\n 5 5938041557 Antigone canad…            35.2           -107.  cdc,c… 50c9509d-…\n 6 5938043915 Antigone canad…            29.7            -81.5 cdc,c… 50c9509d-…\n 7 5938044736 Antigone canad…            28.0            -80.6 cdc,c… 50c9509d-…\n 8 5938058628 Antigone canad…            28.5            -81.4 cdc,c… 50c9509d-…\n 9 5938066715 Antigone canad…            41.9            -74.0 cdc,c… 50c9509d-…\n10 5938067415 Antigone canad…            39.6           -122.  cdc    50c9509d-…\n# ℹ 490 more rows\n# ℹ 94 more variables: publishingOrgKey &lt;chr&gt;, X.CitizenScience. &lt;chr&gt;,\n#   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,\n#   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,\n#   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, basisOfRecord &lt;chr&gt;,\n#   occurrenceStatus &lt;chr&gt;, taxonKey &lt;int&gt;, kingdomKey &lt;int&gt;, phylumKey &lt;int&gt;,\n#   classKey &lt;int&gt;, orderKey &lt;int&gt;, familyKey &lt;int&gt;, genusKey &lt;int&gt;, …\n\n\nSweet! That was pretty easy. Let’s make a quick map just so see what these records look like and that they’re spatially where we’d expect them to be:\n\n# Make a quick map of where these records occur\nnorth_america &lt;- ne_countries(\n  continent = \"North America\",\n  returnclass = \"sf\"\n)\n\n# Plot occurrence records\nggplot() +\n  geom_sf(\n    data = north_america,\n    fill = \"gray95\",\n    color = \"gray60\",\n    linewidth = 0.3\n  ) +\n  geom_point(\n    data = crane.df,\n    aes(x = decimalLongitude, y = decimalLatitude),\n    color = \"darkorange\",\n    alpha = 0.5,\n    size = 1\n  ) +\n  coord_sf(\n    xlim = c(-170, -50),\n    ylim = c(5, 85)\n  ) +\n  labs(\n    title = \"Sandhill Crane Occurrence Records\",\n    subtitle = \"500 GBIF occurrence records from North America\",\n    x = \"Longitude\",\n    y = \"Latitude\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nUsing occ_search() here is just as an example! Serious research projects should follow the documentation from ROpenSci and use occ_download() which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation here.\n\n\n\n\nMaximum temperatures in North America from 1960-present\nData Source: WorldClim Package: geodata\n\n\nCrop land use of Minnesota in 2012, 2018, and 2024\nData Source: USDA Cropland Data Layer Package: geodata",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
+  },
+  {
+    "objectID": "content/w11-content.html#best-practices-for-data-management",
+    "href": "content/w11-content.html#best-practices-for-data-management",
+    "title": "Week 11",
+    "section": "Best practices for data management",
+    "text": "Best practices for data management\n\nI’m using data from an online repository with an R package to access the data API:\nI’m using data from an online repository without an R package to access the data API:\nI’ve collected my own data:",
+    "crumbs": [
+      "Content",
+      "Module 5: Getting data from databases and data management",
+      "Week 11: Databases, web APIs, web-scraping"
+    ]
   }
 ]

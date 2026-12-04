@@ -22,9 +22,9 @@ format:
 
 ## Questions/topics we'll address this week
 
-1.  What are functions and why, when, and where should we use them?
-2.  What is the difference between a function and iteration in coding?
-3.  What are best practices for multi-file workflows?
+1.  What is a data API?
+2.  Local vs network (or online) storage of data files
+3.  What are some best practices for ensuring project data are accessible?
 
 ## Slides
 
@@ -44,3 +44,188 @@ format:
 ```{r include=FALSE}
 library(tidyverse)
 ```
+
+
+## Reading data from the internet: why do it?
+Up until now, we've worked almost exclusively with data files that we read into R from our computers (`.csv`, `.txt`, `.xls`, etc.). This is the most traditional way that most folks load data into R for their data analysis and plotting, mostly becuase we often generate the data files ourselves through data collection and transcribing those data into some tabular form. However, many of us may also work with publicly availble data such as species occurrence records, climate data, soil data, land use data, and many other things. Sure, we can go out there, download these data, save them to our computers and then load them in to work on, but this process is a bit inefficient and can set you up for complications, such as:
+
+1. **Moving from dynamic to static data:** When we download a dataset, we take a dynamic data source and convert it into a static snapshot on your machine. Any time the data are updated, you'd need to know about this, re-download it, overwrite or duplicate the existing data, and then re-run your analyses. This risks:
+    - missing data updates and working on out-of-date files
+    - messing up the data transfer or losing track of data files
+    - duplicates (or more) the amount of storage space needed on your machine
+    - makes your analyses dependent on local data that collaborators, other researchers need to also download/find and link to your analytical workflow. 
+2. **Decreases transparency/reproducibility:** By manually accessing data on websites and then moving files around, we run the risk of not documenting important steps in the data acquisition process (search parameters, data formats, etc.) that limit the reproducibility and transparency of your project. Unless you write down exactly what you did, someone else may end up getting a totally different set of data to work with and therefore coming to vastly different conclusions.
+3. **Impeding scalability of your work:** If you are working with large datasets with hundreds of thousands or millions of records, managing all of these records manually makes scaling your analysis very challenging. The bigger things get, the more difficult it is to directly implement the files into your workflow (i.e., can't host and track on GitHub, so need to find another place for the data to live long-term). 
+
+:::{.callout-important}
+# Reproducible code *does not* necessarily mean reproducible data.
+
+For research workflows, I generally recommend downloading and archiving a snapshot of the retrieved data alongside the code, especially for published analyses. This preserves the exact data used in an analysis while retaining the benefits of programmatic acquisition, allowing your or others to re-run your code as data sources are updated.
+:::
+
+## Getting data from the internet: how do we do it?
+The internet is a vast ocean of data that we can both bathe in, but also drown in. There are a bunch of pre-built tools that help us to access data in a systematic and reproducibile way, and these methods are called [application programming interfaces]{.highlight-tomato} (APIs). APIs are a standardized way for one software application to communicate with another software application and request information or services.
+
+In the context of ecological/biological data science, an API allows you to programmatically communicate with an external database or data service to retrieve data directly into your R workflow. Rather than navigating to a website, finding a dataset, downloading a file, and importing it into R, you can use code to send a request to the data provider and receive the requested data directly. 
+
+![](content_media/w11/api-concept.png)
+
+For us, there are a ton of R packages that enable easy access and navigation of data source APIs so that we can write familiar R code/functions and let the package operate behind the scenes to convert these commands to those interpretable by the API, yielding what we want. 
+
+:::{.callout-note}
+An API and an R package are not the same thing.
+- **API:** The interface provided by an external service that allows software to communicate with it.
+- **R package:** A collection of R functions that makes interacting with that service easier.
+:::
+
+## A bestiary of data APIs and R packages to access them
+
+### Biodiversity, species occurrence, and taxonomy
+
+| **R package**| **Data source** | **What we can retrieve** |
+|---|---|---|
+| `rgbif` | Global Biodiversity Information Facility (GBIF) | Species occurrence records, taxonomy, collection locations, dates, and metadata |
+| `spocc` | Multiple biodiversity repositories | Occurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others |
+| `rinat` | iNaturalist | Community-submitted species observations, observation dates, locations, and identifications |
+| `auk` | eBird | Bird observation records and checklists from eBird data downloads |
+| `rebird` | eBird | Recent observations, regional observations, hotspots, and species information |
+| `taxize` | Multiple taxonomic databases | Taxonomic name resolution, synonyms, classification, and species names |
+| `worrms` | World Register of Marine Species | Marine species taxonomy and accepted names |
+| `rfishbase` | FishBase | Fish taxonomy, traits, ecology, and distribution information |
+| `rredlist` | IUCN Red List | Conservation status and species threat assessments |
+
+### Climate, weather, and meteorological data
+
+| **R package** | **Data source** | **What we can retrieve** |
+|---|---|---|
+| `prism` | Oregon PRISM | Gridded rasters for the continental US at 4 different temporal scales: daily, monthly, annual, and 30 year normals |
+| `nasapower` | NASA POWER | Daily meteorological data, temperature, precipitation, humidity, solar radiation, and wind |
+| `daymetr` | Daymet | Gridded daily weather data for North America, including temperature, precipitation, and vapor pressure |
+| `rnoaa` | NOAA | Historical weather observations, climate station data, and other NOAA datasets |
+| `MODISTools` | MODIS | Satellite-derived vegetation indices, land surface temperature, and other remote sensing products |
+| `phenocamr` | PhenoCam Network | Near-surface vegetation imagery and derived phenological time series |
+| `geodata` | Multiple global environmental datasets | Climate, elevation, land cover, soils, species distributions, and CMIP6 climate projections |
+
+### Hydrology, water quality, and aquatic ecosystems
+
+| **R package** | **Data source** | **What we can retrieve** |
+|---|---|---|
+| `dataRetrieval` | USGS and EPA Water Quality Portal | Streamflow, water levels, groundwater, water quality, and monitoring station metadata |
+| `rnoaa` | NOAA | Water-related climate and environmental observations |
+| `nhdplusTools` | USGS National Hydrography datasets | Stream networks, watersheds, flowlines, and hydrologic network information |
+
+### Long-term ecological monitoring and research networks
+
+| **R package** | **Data source** | **What we can retrieve** |
+|---|---|---|
+| `lterdatasampler` | National Ecological Observatory Network (NEON)|  LTER datasets for teaching and data science training |
+| `neonUtilities` | National Ecological Observatory Network (NEON) | Insect surveys, plant communities, soil, microbial communities, aquatic organisms, environmental sensors, and remote sensing |
+| `rdataone` | DataONE | Ecological datasets from a federation of environmental research data repositories |
+| `pangaear` | PANGAEA | Published environmental, geological, oceanographic, and ecological datasets |
+| `rdryad` | Dryad | Research datasets associated with published scientific studies |
+| `MODISTools` | MODIS | Satellite-derived ecological and environmental observations |
+
+### Soils, land cover, elevation, and spatial environmental data
+
+| **R package** | **Data source** | **What we can retrieve** |
+|---|---|---|
+| `soilDB` | USDA NRCS soil databases | Soil properties, soil profiles, horizons, and spatial soil survey information |
+| `FedData` | Multiple US federal agencies | Elevation, hydrography, soil surveys, land cover, climate, and protected areas |
+| `geodata` | Multiple global sources | Elevation, climate, land cover, soil, and species distribution datasets |
+| `elevatr` | Elevation data services | Elevation values and digital elevation models for specified locations |
+| `rnaturalearth` | Natural Earth | Country boundaries, administrative boundaries, and other geographic features |
+| `cdlTools` | United States Department of Agriculture | Cropland Data Layer (CDL); 30m resolution landcover crop map of the contiguous United States | 
+
+### Published research datasets and ecological data repositories
+
+| **R package** | **Repository** | **What it does** |
+|---|---|---|
+| `pangaear` | PANGAEA | Search and retrieve published environmental datasets |
+| `rdryad` | Dryad | Search for and download datasets associated with publications |
+| `rdataone` | DataONE | Discover, retrieve, and manage data from federated ecological repositories |
+| `zen4R` | Zenodo | Search, download, and deposit research datasets |
+| `deposits` | R Open Science | Zenodo and FigShare research datasets with common interface |
+
+Each one of these packages has its own specific documentation in how we use it, so there isn't a single best way to train how to get data from any of these sources. However, we'll step through a couple of examples from common sources so we can get some practice.
+
+## Worked data API examples
+
+### Occurrence records of sandhill cranes in North America (*Antigone canadensis*)
+**Data Source:** GBIF
+**Package:** [`rgbif`](https://github.com/ropensci/rgbif)
+We're interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on `BLAH` (enter your favorite research question here). We'll ue the `rgbif` package to get at records (we could also use ebird [`auk` package]) and many repositories may have overlapping datasets. For simplicity, we'll just use GBIF: 
+
+```{r}
+library(rgbif)
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+
+# Start by finding the taxonomic key for sandhill cranes
+taxonKey <- name_backbone("Antigone canadensis")$usageKey
+
+# Now search GBIF for records of that taxon key, limit to 500 records for brevity
+crane.df <- occ_search(
+    taxonKey = taxonKey,
+    limit = 500
+)$data |>
+    as_tibble()
+
+crane.df
+```
+
+Sweet! That was pretty easy. Let's make a quick map just so see what these records look like and that they're spatially where we'd expect them to be:
+
+```{r}
+# Make a quick map of where these records occur
+north_america <- ne_countries(
+  continent = "North America",
+  returnclass = "sf"
+)
+
+# Plot occurrence records
+ggplot() +
+  geom_sf(
+    data = north_america,
+    fill = "gray95",
+    color = "gray60",
+    linewidth = 0.3
+  ) +
+  geom_point(
+    data = crane.df,
+    aes(x = decimalLongitude, y = decimalLatitude),
+    color = "darkorange",
+    alpha = 0.5,
+    size = 1
+  ) +
+  coord_sf(
+    xlim = c(-170, -50),
+    ylim = c(5, 85)
+  ) +
+  labs(
+    title = "Sandhill Crane Occurrence Records",
+    subtitle = "500 GBIF occurrence records from North America",
+    x = "Longitude",
+    y = "Latitude"
+  ) +
+  theme_minimal()
+```
+
+
+:::{.callout-important}
+Using `occ_search()` here is just as an example! Serious research projects should follow the documentation from ROpenSci and use `occ_download()` which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation [here](https://docs.ropensci.org/rgbif/). 
+:::
+
+### Maximum temperatures in North America from 1960-present
+**Data Source:** WorldClim
+**Package:** [`geodata`](https://github.com/rspatial/geodata)
+
+### Crop land use of Minnesota in 2012, 2018, and 2024
+**Data Source:** USDA Cropland Data Layer
+**Package:** [`geodata`](https://github.com/rspatial/geodata)
+
+## Best practices for data management
+
+1. **I'm using data from an online repository *with* an R package to access the data API:**
+2. **I'm using data from an online repository *without* an R package to access the data API:**
+3. **I've collected my own data:**

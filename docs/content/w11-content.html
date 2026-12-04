@@ -2,29 +2,60 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jeremy Hemberger">
+<meta name="dcterms.date" content="2026-12-03">
 
-<title>w11-content – Entomology 3927/5927</title>
+<title>Week 11 – Entomology 3927/5927</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -39,15 +70,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../media/web-favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d625d5b42156ee9444ab1b217d0d823a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-90c2643ab6f776117e85fdd60cb25922.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-edb3cc264014c9423ff71ed78b3cb1f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1bd7db3ebc69b730d036da5ce00dbd17.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -81,19 +111,19 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../media/ent-3927-hex.png" alt="" class="navbar-logo light-content">
-    <img src="../media/ent-3927-hex.png" alt="" class="navbar-logo dark-content">
+    <img src="../media/ent-3927-hex.png" alt="" class="navbar-logo">
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -143,16 +173,15 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w11-content.html">Week 11: Databases, web APIs, web-scraping</a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w11-content.html">Week 11: Databases, web APIs, web-scraping</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -160,15 +189,18 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Overview</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Overview</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/content-index.html" class="sidebar-item-text sidebar-link">
@@ -179,10 +211,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Module 1: Introduction to Data Science and R</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Module 1: Introduction to Data Science and R</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/w1-content.html" class="sidebar-item-text sidebar-link">
@@ -199,10 +234,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Module 2: Git and GitHub fundamentals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Module 2: Git and GitHub fundamentals</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/w3-content.html" class="sidebar-item-text sidebar-link">
@@ -219,10 +257,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Module 3: Basic data wrangling and visualization in R</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Module 3: Basic data wrangling and visualization in R</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/w5-content.html" class="sidebar-item-text sidebar-link">
@@ -251,10 +292,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Module 4: Automation, functions, and scaling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Module 4: Automation, functions, and scaling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/w9-content.html" class="sidebar-item-text sidebar-link">
@@ -271,10 +315,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Module 5: Getting data from databases and data management</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Module 5: Getting data from databases and data management</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/w11-content.html" class="sidebar-item-text sidebar-link active">
@@ -294,17 +341,585 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#reading-data-from-the-internet-why-do-it" id="toc-reading-data-from-the-internet-why-do-it" class="nav-link active" data-scroll-target="#reading-data-from-the-internet-why-do-it">Reading data from the internet: why do it?</a></li>
+  <li><a href="#getting-data-from-the-internet-how-do-we-do-it" id="toc-getting-data-from-the-internet-how-do-we-do-it" class="nav-link" data-scroll-target="#getting-data-from-the-internet-how-do-we-do-it">Getting data from the internet: how do we do it?</a></li>
+  <li><a href="#a-bestiary-of-data-apis-and-r-packages-to-access-them" id="toc-a-bestiary-of-data-apis-and-r-packages-to-access-them" class="nav-link" data-scroll-target="#a-bestiary-of-data-apis-and-r-packages-to-access-them">A bestiary of data APIs and R packages to access them</a>
+  <ul class="collapse">
+  <li><a href="#biodiversity-species-occurrence-and-taxonomy" id="toc-biodiversity-species-occurrence-and-taxonomy" class="nav-link" data-scroll-target="#biodiversity-species-occurrence-and-taxonomy">Biodiversity, species occurrence, and taxonomy</a></li>
+  <li><a href="#climate-weather-and-meteorological-data" id="toc-climate-weather-and-meteorological-data" class="nav-link" data-scroll-target="#climate-weather-and-meteorological-data">Climate, weather, and meteorological data</a></li>
+  <li><a href="#hydrology-water-quality-and-aquatic-ecosystems" id="toc-hydrology-water-quality-and-aquatic-ecosystems" class="nav-link" data-scroll-target="#hydrology-water-quality-and-aquatic-ecosystems">Hydrology, water quality, and aquatic ecosystems</a></li>
+  <li><a href="#long-term-ecological-monitoring-and-research-networks" id="toc-long-term-ecological-monitoring-and-research-networks" class="nav-link" data-scroll-target="#long-term-ecological-monitoring-and-research-networks">Long-term ecological monitoring and research networks</a></li>
+  <li><a href="#soils-land-cover-elevation-and-spatial-environmental-data" id="toc-soils-land-cover-elevation-and-spatial-environmental-data" class="nav-link" data-scroll-target="#soils-land-cover-elevation-and-spatial-environmental-data">Soils, land cover, elevation, and spatial environmental data</a></li>
+  <li><a href="#published-research-datasets-and-ecological-data-repositories" id="toc-published-research-datasets-and-ecological-data-repositories" class="nav-link" data-scroll-target="#published-research-datasets-and-ecological-data-repositories">Published research datasets and ecological data repositories</a></li>
+  </ul></li>
+  <li><a href="#worked-data-api-examples" id="toc-worked-data-api-examples" class="nav-link" data-scroll-target="#worked-data-api-examples">Worked data API examples</a>
+  <ul class="collapse">
+  <li><a href="#occurrence-records-of-sandhill-cranes-in-north-america-antigone-canadensis" id="toc-occurrence-records-of-sandhill-cranes-in-north-america-antigone-canadensis" class="nav-link" data-scroll-target="#occurrence-records-of-sandhill-cranes-in-north-america-antigone-canadensis">Occurrence records of sandhill cranes in North America (<em>Antigone canadensis</em>)</a></li>
+  <li><a href="#maximum-temperatures-in-north-america-from-1960-present" id="toc-maximum-temperatures-in-north-america-from-1960-present" class="nav-link" data-scroll-target="#maximum-temperatures-in-north-america-from-1960-present">Maximum temperatures in North America from 1960-present</a></li>
+  <li><a href="#crop-land-use-of-minnesota-in-2012-2018-and-2024" id="toc-crop-land-use-of-minnesota-in-2012-2018-and-2024" class="nav-link" data-scroll-target="#crop-land-use-of-minnesota-in-2012-2018-and-2024">Crop land use of Minnesota in 2012, 2018, and 2024</a></li>
+  </ul></li>
+  <li><a href="#best-practices-for-data-management" id="toc-best-practices-for-data-management" class="nav-link" data-scroll-target="#best-practices-for-data-management">Best practices for data management</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w11-content.html">Week 11: Databases, web APIs, web-scraping</a></li></ol></nav></header>
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w11-content.html">Week 11: Databases, web APIs, web-scraping</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Week 11</h1>
+<p class="subtitle lead">Online Data Repos and Data APIs</p>
+</div>
 
 
 
+<div class="quarto-title-meta column-body">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jeremy Hemberger </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 3, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<div class="content-callout1">
+<section id="readings" class="level2">
+<h2 class="anchored" data-anchor-id="readings">Readings</h2>
+<ul>
+<li><i class="fa-solid fa-file-code" aria-label="file-code"></i> <a href="https://r4ds.hadley.nz/rectangling.html">R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data</a></li>
+<li><i class="fa-solid fa-file-code" aria-label="file-code"></i> <a href="https://r4ds.hadley.nz/webscraping.html">R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping</a></li>
+</ul>
+<section id="onlineoptional-extras" class="level3">
+<h3 class="anchored" data-anchor-id="onlineoptional-extras">Online/optional extras</h3>
+<ul>
+<li><i class="fa-solid fa-file-code" aria-label="file-code"></i> <a href="https://rstudio-education.github.io/hopr/loops.html">Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops</a></li>
+<li><i class="fa-solid fa-file-code" aria-label="file-code"></i> <a href="https://rstudio-education.github.io/hopr/speed.html">Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed</a></li>
+</ul>
+</section>
+</section>
+<section id="questionstopics-well-address-this-week" class="level2">
+<h2 class="anchored" data-anchor-id="questionstopics-well-address-this-week">Questions/topics we’ll address this week</h2>
+<ol type="1">
+<li>What is a data API?</li>
+<li>Local vs network (or online) storage of data files</li>
+<li>What are some best practices for ensuring project data are accessible?</li>
+</ol>
+</section>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<p><a href="slides/w8-slides.html" class="btn btn-primary" role="button"><i class="fa-solid fa-up-right-from-square" aria-label="up-right-from-square"></i> Open slides in full screen mode</a> <a href="slides/w8-slides.html?print-pdf" class="btn btn-primary" role="button"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Download slides as a PDF</a></p>
+<iframe src="slides/w8-slides.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;">
+</iframe>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tip</strong>: If you type <kbd>?</kbd> (or <kbd>shift</kbd> + <kbd>/</kbd>) while going through the slides, you can see a list of special slide-specific commands.</p>
+</div>
+</div>
+</section>
+</div>
+<p><br></p>
+<section id="reading-data-from-the-internet-why-do-it" class="level2">
+<h2 class="anchored" data-anchor-id="reading-data-from-the-internet-why-do-it">Reading data from the internet: why do it?</h2>
+<p>Up until now, we’ve worked almost exclusively with data files that we read into R from our computers (<code>.csv</code>, <code>.txt</code>, <code>.xls</code>, etc.). This is the most traditional way that most folks load data into R for their data analysis and plotting, mostly becuase we often generate the data files ourselves through data collection and transcribing those data into some tabular form. However, many of us may also work with publicly availble data such as species occurrence records, climate data, soil data, land use data, and many other things. Sure, we can go out there, download these data, save them to our computers and then load them in to work on, but this process is a bit inefficient and can set you up for complications, such as:</p>
+<ol type="1">
+<li><strong>Moving from dynamic to static data:</strong> When we download a dataset, we take a dynamic data source and convert it into a static snapshot on your machine. Any time the data are updated, you’d need to know about this, re-download it, overwrite or duplicate the existing data, and then re-run your analyses. This risks:
+<ul>
+<li>missing data updates and working on out-of-date files</li>
+<li>messing up the data transfer or losing track of data files</li>
+<li>duplicates (or more) the amount of storage space needed on your machine</li>
+<li>makes your analyses dependent on local data that collaborators, other researchers need to also download/find and link to your analytical workflow.</li>
+</ul></li>
+<li><strong>Decreases transparency/reproducibility:</strong> By manually accessing data on websites and then moving files around, we run the risk of not documenting important steps in the data acquisition process (search parameters, data formats, etc.) that limit the reproducibility and transparency of your project. Unless you write down exactly what you did, someone else may end up getting a totally different set of data to work with and therefore coming to vastly different conclusions.</li>
+<li><strong>Impeding scalability of your work:</strong> If you are working with large datasets with hundreds of thousands or millions of records, managing all of these records manually makes scaling your analysis very challenging. The bigger things get, the more difficult it is to directly implement the files into your workflow (i.e., can’t host and track on GitHub, so need to find another place for the data to live long-term).</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Reproducible code <em>does not</em> necessarily mean reproducible data.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For research workflows, I generally recommend downloading and archiving a snapshot of the retrieved data alongside the code, especially for published analyses. This preserves the exact data used in an analysis while retaining the benefits of programmatic acquisition, allowing your or others to re-run your code as data sources are updated.</p>
+</div>
+</div>
+</section>
+<section id="getting-data-from-the-internet-how-do-we-do-it" class="level2">
+<h2 class="anchored" data-anchor-id="getting-data-from-the-internet-how-do-we-do-it">Getting data from the internet: how do we do it?</h2>
+<p>The internet is a vast ocean of data that we can both bathe in, but also drown in. There are a bunch of pre-built tools that help us to access data in a systematic and reproducibile way, and these methods are called <span class="highlight-tomato">application programming interfaces</span> (APIs). APIs are a standardized way for one software application to communicate with another software application and request information or services.</p>
+<p>In the context of ecological/biological data science, an API allows you to programmatically communicate with an external database or data service to retrieve data directly into your R workflow. Rather than navigating to a website, finding a dataset, downloading a file, and importing it into R, you can use code to send a request to the data provider and receive the requested data directly.</p>
+<p><img src="content_media/w11/api-concept.png" class="img-fluid"></p>
+<p>For us, there are a ton of R packages that enable easy access and navigation of data source APIs so that we can write familiar R code/functions and let the package operate behind the scenes to convert these commands to those interpretable by the API, yielding what we want.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An API and an R package are not the same thing. - <strong>API:</strong> The interface provided by an external service that allows software to communicate with it. - <strong>R package:</strong> A collection of R functions that makes interacting with that service easier.</p>
+</div>
+</div>
+</section>
+<section id="a-bestiary-of-data-apis-and-r-packages-to-access-them" class="level2">
+<h2 class="anchored" data-anchor-id="a-bestiary-of-data-apis-and-r-packages-to-access-them">A bestiary of data APIs and R packages to access them</h2>
+<section id="biodiversity-species-occurrence-and-taxonomy" class="level3">
+<h3 class="anchored" data-anchor-id="biodiversity-species-occurrence-and-taxonomy">Biodiversity, species occurrence, and taxonomy</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Data source</strong></th>
+<th><strong>What we can retrieve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rgbif</code></td>
+<td>Global Biodiversity Information Facility (GBIF)</td>
+<td>Species occurrence records, taxonomy, collection locations, dates, and metadata</td>
+</tr>
+<tr class="even">
+<td><code>spocc</code></td>
+<td>Multiple biodiversity repositories</td>
+<td>Occurrences from GBIF, iNaturalist, eBird, iDigBio, VertNet, OBIS, and others</td>
+</tr>
+<tr class="odd">
+<td><code>rinat</code></td>
+<td>iNaturalist</td>
+<td>Community-submitted species observations, observation dates, locations, and identifications</td>
+</tr>
+<tr class="even">
+<td><code>auk</code></td>
+<td>eBird</td>
+<td>Bird observation records and checklists from eBird data downloads</td>
+</tr>
+<tr class="odd">
+<td><code>rebird</code></td>
+<td>eBird</td>
+<td>Recent observations, regional observations, hotspots, and species information</td>
+</tr>
+<tr class="even">
+<td><code>taxize</code></td>
+<td>Multiple taxonomic databases</td>
+<td>Taxonomic name resolution, synonyms, classification, and species names</td>
+</tr>
+<tr class="odd">
+<td><code>worrms</code></td>
+<td>World Register of Marine Species</td>
+<td>Marine species taxonomy and accepted names</td>
+</tr>
+<tr class="even">
+<td><code>rfishbase</code></td>
+<td>FishBase</td>
+<td>Fish taxonomy, traits, ecology, and distribution information</td>
+</tr>
+<tr class="odd">
+<td><code>rredlist</code></td>
+<td>IUCN Red List</td>
+<td>Conservation status and species threat assessments</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="climate-weather-and-meteorological-data" class="level3">
+<h3 class="anchored" data-anchor-id="climate-weather-and-meteorological-data">Climate, weather, and meteorological data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Data source</strong></th>
+<th><strong>What we can retrieve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>prism</code></td>
+<td>Oregon PRISM</td>
+<td>Gridded rasters for the continental US at 4 different temporal scales: daily, monthly, annual, and 30 year normals</td>
+</tr>
+<tr class="even">
+<td><code>nasapower</code></td>
+<td>NASA POWER</td>
+<td>Daily meteorological data, temperature, precipitation, humidity, solar radiation, and wind</td>
+</tr>
+<tr class="odd">
+<td><code>daymetr</code></td>
+<td>Daymet</td>
+<td>Gridded daily weather data for North America, including temperature, precipitation, and vapor pressure</td>
+</tr>
+<tr class="even">
+<td><code>rnoaa</code></td>
+<td>NOAA</td>
+<td>Historical weather observations, climate station data, and other NOAA datasets</td>
+</tr>
+<tr class="odd">
+<td><code>MODISTools</code></td>
+<td>MODIS</td>
+<td>Satellite-derived vegetation indices, land surface temperature, and other remote sensing products</td>
+</tr>
+<tr class="even">
+<td><code>phenocamr</code></td>
+<td>PhenoCam Network</td>
+<td>Near-surface vegetation imagery and derived phenological time series</td>
+</tr>
+<tr class="odd">
+<td><code>geodata</code></td>
+<td>Multiple global environmental datasets</td>
+<td>Climate, elevation, land cover, soils, species distributions, and CMIP6 climate projections</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hydrology-water-quality-and-aquatic-ecosystems" class="level3">
+<h3 class="anchored" data-anchor-id="hydrology-water-quality-and-aquatic-ecosystems">Hydrology, water quality, and aquatic ecosystems</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Data source</strong></th>
+<th><strong>What we can retrieve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataRetrieval</code></td>
+<td>USGS and EPA Water Quality Portal</td>
+<td>Streamflow, water levels, groundwater, water quality, and monitoring station metadata</td>
+</tr>
+<tr class="even">
+<td><code>rnoaa</code></td>
+<td>NOAA</td>
+<td>Water-related climate and environmental observations</td>
+</tr>
+<tr class="odd">
+<td><code>nhdplusTools</code></td>
+<td>USGS National Hydrography datasets</td>
+<td>Stream networks, watersheds, flowlines, and hydrologic network information</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="long-term-ecological-monitoring-and-research-networks" class="level3">
+<h3 class="anchored" data-anchor-id="long-term-ecological-monitoring-and-research-networks">Long-term ecological monitoring and research networks</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Data source</strong></th>
+<th><strong>What we can retrieve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lterdatasampler</code></td>
+<td>National Ecological Observatory Network (NEON)</td>
+<td>LTER datasets for teaching and data science training</td>
+</tr>
+<tr class="even">
+<td><code>neonUtilities</code></td>
+<td>National Ecological Observatory Network (NEON)</td>
+<td>Insect surveys, plant communities, soil, microbial communities, aquatic organisms, environmental sensors, and remote sensing</td>
+</tr>
+<tr class="odd">
+<td><code>rdataone</code></td>
+<td>DataONE</td>
+<td>Ecological datasets from a federation of environmental research data repositories</td>
+</tr>
+<tr class="even">
+<td><code>pangaear</code></td>
+<td>PANGAEA</td>
+<td>Published environmental, geological, oceanographic, and ecological datasets</td>
+</tr>
+<tr class="odd">
+<td><code>rdryad</code></td>
+<td>Dryad</td>
+<td>Research datasets associated with published scientific studies</td>
+</tr>
+<tr class="even">
+<td><code>MODISTools</code></td>
+<td>MODIS</td>
+<td>Satellite-derived ecological and environmental observations</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="soils-land-cover-elevation-and-spatial-environmental-data" class="level3">
+<h3 class="anchored" data-anchor-id="soils-land-cover-elevation-and-spatial-environmental-data">Soils, land cover, elevation, and spatial environmental data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Data source</strong></th>
+<th><strong>What we can retrieve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>soilDB</code></td>
+<td>USDA NRCS soil databases</td>
+<td>Soil properties, soil profiles, horizons, and spatial soil survey information</td>
+</tr>
+<tr class="even">
+<td><code>FedData</code></td>
+<td>Multiple US federal agencies</td>
+<td>Elevation, hydrography, soil surveys, land cover, climate, and protected areas</td>
+</tr>
+<tr class="odd">
+<td><code>geodata</code></td>
+<td>Multiple global sources</td>
+<td>Elevation, climate, land cover, soil, and species distribution datasets</td>
+</tr>
+<tr class="even">
+<td><code>elevatr</code></td>
+<td>Elevation data services</td>
+<td>Elevation values and digital elevation models for specified locations</td>
+</tr>
+<tr class="odd">
+<td><code>rnaturalearth</code></td>
+<td>Natural Earth</td>
+<td>Country boundaries, administrative boundaries, and other geographic features</td>
+</tr>
+<tr class="even">
+<td><code>cdlTools</code></td>
+<td>United States Department of Agriculture</td>
+<td>Cropland Data Layer (CDL); 30m resolution landcover crop map of the contiguous United States</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="published-research-datasets-and-ecological-data-repositories" class="level3">
+<h3 class="anchored" data-anchor-id="published-research-datasets-and-ecological-data-repositories">Published research datasets and ecological data repositories</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>R package</strong></th>
+<th><strong>Repository</strong></th>
+<th><strong>What it does</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pangaear</code></td>
+<td>PANGAEA</td>
+<td>Search and retrieve published environmental datasets</td>
+</tr>
+<tr class="even">
+<td><code>rdryad</code></td>
+<td>Dryad</td>
+<td>Search for and download datasets associated with publications</td>
+</tr>
+<tr class="odd">
+<td><code>rdataone</code></td>
+<td>DataONE</td>
+<td>Discover, retrieve, and manage data from federated ecological repositories</td>
+</tr>
+<tr class="even">
+<td><code>zen4R</code></td>
+<td>Zenodo</td>
+<td>Search, download, and deposit research datasets</td>
+</tr>
+<tr class="odd">
+<td><code>deposits</code></td>
+<td>R Open Science</td>
+<td>Zenodo and FigShare research datasets with common interface</td>
+</tr>
+</tbody>
+</table>
+<p>Each one of these packages has its own specific documentation in how we use it, so there isn’t a single best way to train how to get data from any of these sources. However, we’ll step through a couple of examples from common sources so we can get some practice.</p>
+</section>
+</section>
+<section id="worked-data-api-examples" class="level2">
+<h2 class="anchored" data-anchor-id="worked-data-api-examples">Worked data API examples</h2>
+<section id="occurrence-records-of-sandhill-cranes-in-north-america-antigone-canadensis" class="level3">
+<h3 class="anchored" data-anchor-id="occurrence-records-of-sandhill-cranes-in-north-america-antigone-canadensis">Occurrence records of sandhill cranes in North America (<em>Antigone canadensis</em>)</h3>
+<p><strong>Data Source:</strong> GBIF <strong>Package:</strong> <a href="https://github.com/ropensci/rgbif"><code>rgbif</code></a> We’re interested in accessing all of the historical occurrence records of sandhill cranes in order to conduct an analysis on <code>BLAH</code> (enter your favorite research question here). We’ll ue the <code>rgbif</code> package to get at records (we could also use ebird [<code>auk</code> package]) and many repositories may have overlapping datasets. For simplicity, we’ll just use GBIF:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rgbif)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'rgbif' was built under R version 4.5.2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rnaturalearth)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'rnaturalearth' was built under R version 4.5.2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start by finding the taxonomic key for sandhill cranes</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>taxonKey <span class="ot">&lt;-</span> <span class="fu">name_backbone</span>(<span class="st">"Antigone canadensis"</span>)<span class="sc">$</span>usageKey</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Now search GBIF for records of that taxon key, limit to 500 records for brevity</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>crane.df <span class="ot">&lt;-</span> <span class="fu">occ_search</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">taxonKey =</span> taxonKey,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">limit =</span> <span class="dv">500</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>data <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>()</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>crane.df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 500 × 100
+   key        scientificName  decimalLatitude decimalLongitude issues datasetKey
+   &lt;chr&gt;      &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     
+ 1 5938029588 Antigone canad…            41.9            -88.2 cdc,c… 50c9509d-…
+ 2 5938036709 Antigone canad…            29.9            -95.9 cdc,c… 50c9509d-…
+ 3 5938036902 Antigone canad…            39.6           -122.  cdc    50c9509d-…
+ 4 5938040337 Antigone canad…            28.0            -82.4 cdc,c… 50c9509d-…
+ 5 5938041557 Antigone canad…            35.2           -107.  cdc,c… 50c9509d-…
+ 6 5938043915 Antigone canad…            29.7            -81.5 cdc,c… 50c9509d-…
+ 7 5938044736 Antigone canad…            28.0            -80.6 cdc,c… 50c9509d-…
+ 8 5938058628 Antigone canad…            28.5            -81.4 cdc,c… 50c9509d-…
+ 9 5938066715 Antigone canad…            41.9            -74.0 cdc,c… 50c9509d-…
+10 5938067415 Antigone canad…            39.6           -122.  cdc    50c9509d-…
+# ℹ 490 more rows
+# ℹ 94 more variables: publishingOrgKey &lt;chr&gt;, X.CitizenScience. &lt;chr&gt;,
+#   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,
+#   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,
+#   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, basisOfRecord &lt;chr&gt;,
+#   occurrenceStatus &lt;chr&gt;, taxonKey &lt;int&gt;, kingdomKey &lt;int&gt;, phylumKey &lt;int&gt;,
+#   classKey &lt;int&gt;, orderKey &lt;int&gt;, familyKey &lt;int&gt;, genusKey &lt;int&gt;, …</code></pre>
+</div>
+</div>
+<p>Sweet! That was pretty easy. Let’s make a quick map just so see what these records look like and that they’re spatially where we’d expect them to be:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make a quick map of where these records occur</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>north_america <span class="ot">&lt;-</span> <span class="fu">ne_countries</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">continent =</span> <span class="st">"North America"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">returnclass =</span> <span class="st">"sf"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot occurrence records</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> north_america,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"gray95"</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"gray60"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.3</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> crane.df,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> decimalLongitude, <span class="at">y =</span> decimalLatitude),</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"darkorange"</span>,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.5</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">1</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">170</span>, <span class="sc">-</span><span class="dv">50</span>),</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">85</span>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Sandhill Crane Occurrence Records"</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"500 GBIF occurrence records from North America"</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Longitude"</span>,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Latitude"</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w11-content_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Using <code>occ_search()</code> here is just as an example! Serious research projects should follow the documentation from ROpenSci and use <code>occ_download()</code> which requires credentialling and creates DOI records for each downloaded dataset which further ensures reproducibility. See the documentation <a href="https://docs.ropensci.org/rgbif/">here</a>.</p>
+</div>
+</div>
+</section>
+<section id="maximum-temperatures-in-north-america-from-1960-present" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-temperatures-in-north-america-from-1960-present">Maximum temperatures in North America from 1960-present</h3>
+<p><strong>Data Source:</strong> WorldClim <strong>Package:</strong> <a href="https://github.com/rspatial/geodata"><code>geodata</code></a></p>
+</section>
+<section id="crop-land-use-of-minnesota-in-2012-2018-and-2024" class="level3">
+<h3 class="anchored" data-anchor-id="crop-land-use-of-minnesota-in-2012-2018-and-2024">Crop land use of Minnesota in 2012, 2018, and 2024</h3>
+<p><strong>Data Source:</strong> USDA Cropland Data Layer <strong>Package:</strong> <a href="https://github.com/rspatial/geodata"><code>geodata</code></a></p>
+</section>
+</section>
+<section id="best-practices-for-data-management" class="level2">
+<h2 class="anchored" data-anchor-id="best-practices-for-data-management">Best practices for data management</h2>
+<ol type="1">
+<li><strong>I’m using data from an online repository <em>with</em> an R package to access the data API:</strong></li>
+<li><strong>I’m using data from an online repository <em>without</em> an R package to access the data API:</strong></li>
+<li><strong>I’ve collected my own data:</strong></li>
+</ol>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -358,14 +973,13 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -385,8 +999,7 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -395,69 +1008,8 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -471,7 +1023,6 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -634,54 +1185,44 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -779,9 +1320,6 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
