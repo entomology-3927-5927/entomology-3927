@@ -6,8 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jeremy Hemberger">
+<meta name="dcterms.date" content="2026-12-11">
 
-<title>w12-content – Entomology 3927/5927</title>
+<title>Week 12 – Entomology 3927/5927</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -47,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-d625d5b42156ee9444ab1b217d0d823a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-edb3cc264014c9423ff71ed78b3cb1f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-28b635e545e603db9c84c436afa17017.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -294,17 +331,856 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#packages-well-need" id="toc-packages-well-need" class="nav-link active" data-scroll-target="#packages-well-need">📦 Packages we’ll need</a></li>
+  <li><a href="#helpful-tips-tricks" id="toc-helpful-tips-tricks" class="nav-link" data-scroll-target="#helpful-tips-tricks">Helpful tips &amp; tricks</a>
+  <ul class="collapse">
+  <li><a href="#nesting-data-frames" id="toc-nesting-data-frames" class="nav-link" data-scroll-target="#nesting-data-frames">Nesting data frames</a></li>
+  <li><a href="#re-build-ggplot-objects" id="toc-re-build-ggplot-objects" class="nav-link" data-scroll-target="#re-build-ggplot-objects">Re-build ggplot objects</a></li>
+  <li><a href="#my-favorite-r-packages" id="toc-my-favorite-r-packages" class="nav-link" data-scroll-target="#my-favorite-r-packages">My favorite R packages</a></li>
+  <li><a href="#the-easystats-ecosystem" id="toc-the-easystats-ecosystem" class="nav-link" data-scroll-target="#the-easystats-ecosystem">The <code>easystats</code> ecosystem</a></li>
+  </ul></li>
+  <li><a href="#my-favorite-papers-on-statistics-methods-etc." id="toc-my-favorite-papers-on-statistics-methods-etc." class="nav-link" data-scroll-target="#my-favorite-papers-on-statistics-methods-etc.">My favorite papers on statistics, methods, etc.</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w12-content.html">Week 12: Data mangagement, metadata, documentation</a></li></ol></nav></header>
+<main class="content column-body" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/w11-content.html">Module 5: Getting data from databases and data management</a></li><li class="breadcrumb-item"><a href="../content/w12-content.html">Week 12: Data mangagement, metadata, documentation</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Week 12</h1>
+<p class="subtitle lead">Online Data Repos and Data APIs</p>
+</div>
 
 
 
+<div class="quarto-title-meta column-body">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jeremy Hemberger </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<div class="content-callout1">
+<section id="readings" class="level2">
+<h2 class="anchored" data-anchor-id="readings">Readings</h2>
+<section id="onlineoptional-extras" class="level3">
+<h3 class="anchored" data-anchor-id="onlineoptional-extras">Online/optional extras</h3>
+</section>
+</section>
+<section id="questionstopics-well-address-this-week" class="level2">
+<h2 class="anchored" data-anchor-id="questionstopics-well-address-this-week">Questions/topics we’ll address this week</h2>
+<ol type="1">
+<li>Tips, tricks, and hacks that I use in my workflows</li>
+</ol>
+</section>
+</div>
+<p><br></p>
+<section id="packages-well-need" class="level2">
+<h2 class="anchored" data-anchor-id="packages-well-need">📦 Packages we’ll need</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmmTMB)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(easystats)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjPlot)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marginaleffects)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="helpful-tips-tricks" class="level2">
+<h2 class="anchored" data-anchor-id="helpful-tips-tricks">Helpful tips &amp; tricks</h2>
+<section id="nesting-data-frames" class="level3">
+<h3 class="anchored" data-anchor-id="nesting-data-frames">Nesting data frames</h3>
+<p>When we’re conducting data summaries or analyses for multiple different groups, we often need to create A LOT of R objects (plots, models, data frames) for each one of our groups. This can lead to a cluttered and confusing environment and makes us have to be very careful with our naming conventions so that we don’t lose anything or accidentally overwrite/duplicate objects between groups.</p>
+<p>A neat way around this is to utilize the tidyverse’s <em>nested data frames</em>. Nesting data frames allows you to put R objects inside of rows and columns by groups (e.g., instead of having numerical data in each cell, we have model or plot objects).</p>
+<p>For example, if we have multiple families of mayfly that we want to fit statistical models and create data summaries/visualizations for, we can create a nested data frame by family, and then use the <code>map()</code> function we discussed a couple of weeks ago to <em>vectorize</em> our models and plot functions!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated data: first flight date of 3 mayfly families over time</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mayfly.df <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">c</span>(<span class="st">"Baetidae"</span>, <span class="st">"Ephemerellidae"</span>, <span class="st">"Heptageniidae"</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="dv">1980</span><span class="sc">:</span><span class="dv">2020</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">trend =</span> <span class="fu">case_when</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      family <span class="sc">==</span> <span class="st">"Baetidae"</span> <span class="sc">~</span> <span class="sc">-</span><span class="fl">0.30</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      family <span class="sc">==</span> <span class="st">"Ephemerellidae"</span> <span class="sc">~</span> <span class="sc">-</span><span class="fl">0.10</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      family <span class="sc">==</span> <span class="st">"Heptageniidae"</span> <span class="sc">~</span> <span class="fl">0.05</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">first_flight =</span> <span class="dv">120</span> <span class="sc">+</span> trend <span class="sc">*</span> (year <span class="sc">-</span> <span class="dv">1980</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">n</span>(), <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">4</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Nested modeling workflow</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> mayfly.df <span class="sc">%&gt;%</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 1. One row per family; each family' data is stored in a list-column</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">.by =</span> family, <span class="at">data =</span> <span class="fu">everything</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Fit a linear model to each family' data</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">lm_fit =</span> <span class="fu">map</span>(data, <span class="sc">~</span> <span class="fu">lm</span>(first_flight <span class="sc">~</span> year, <span class="at">data =</span> .x)),</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Pull out single numbers per model (map_dbl returns regular columns)</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope =</span> <span class="fu">map_dbl</span>(lm_fit, <span class="sc">~</span> <span class="fu">coef</span>(.x)[<span class="st">"year"</span>]),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">r_squared =</span> <span class="fu">map_dbl</span>(lm_fit, <span class="sc">~</span> <span class="fu">summary</span>(.x)<span class="sc">$</span>r.squared),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Add model predictions to each family' data</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">predictions =</span> <span class="fu">map2</span>(</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>      lm_fit,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>      data,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>      <span class="sc">~</span> .y <span class="sc">%&gt;%</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">fit =</span> <span class="fu">predict</span>(.x))</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 5. Make one plot per family from its predictions</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot =</span> <span class="fu">map2</span>(</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>      predictions,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      family,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="sc">~</span> <span class="fu">ggplot</span>(.x, <span class="fu">aes</span>(<span class="at">x =</span> year)) <span class="sc">+</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> first_flight), <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> .y, <span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"First flight (day of year)"</span>) <span class="sc">+</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="fu">theme_bw</span>()</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Working with the results</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>models <span class="co"># one row per family, with list-columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 7
+  family         data     lm_fit    slope r_squared predictions       plot      
+  &lt;chr&gt;          &lt;list&gt;   &lt;list&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;list&gt;            &lt;list&gt;    
+1 Baetidae       &lt;tibble&gt; &lt;lm&gt;   -0.418    0.540    &lt;tibble [41 × 5]&gt; &lt;ggplt2::&gt;
+2 Ephemerellidae &lt;tibble&gt; &lt;lm&gt;   -0.0788   0.0606   &lt;tibble [41 × 5]&gt; &lt;ggplt2::&gt;
+3 Heptageniidae  &lt;tibble&gt; &lt;lm&gt;   -0.00966  0.000897 &lt;tibble [41 × 5]&gt; &lt;ggplt2::&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>models <span class="sc">%&gt;%</span> <span class="fu">select</span>(family, slope, r_squared) <span class="co"># quick comparison table</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  family            slope r_squared
+  &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;
+1 Baetidae       -0.418    0.540   
+2 Ephemerellidae -0.0788   0.0606  
+3 Heptageniidae  -0.00966  0.000897</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>models<span class="sc">$</span>plot[[<span class="dv">1</span>]] <span class="co"># view the plot for the 1st family</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>models <span class="sc">%&gt;%</span> <span class="co"># unnest predictions into one data frame</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(family, predictions) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest</span>(predictions, <span class="at">names_sep =</span> <span class="st">"_"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 123 × 6
+   family   predictions_family predictions_year predictions_trend
+   &lt;chr&gt;    &lt;chr&gt;                         &lt;int&gt;             &lt;dbl&gt;
+ 1 Baetidae Baetidae                       1980              -0.3
+ 2 Baetidae Baetidae                       1981              -0.3
+ 3 Baetidae Baetidae                       1982              -0.3
+ 4 Baetidae Baetidae                       1983              -0.3
+ 5 Baetidae Baetidae                       1984              -0.3
+ 6 Baetidae Baetidae                       1985              -0.3
+ 7 Baetidae Baetidae                       1986              -0.3
+ 8 Baetidae Baetidae                       1987              -0.3
+ 9 Baetidae Baetidae                       1988              -0.3
+10 Baetidae Baetidae                       1989              -0.3
+# ℹ 113 more rows
+# ℹ 2 more variables: predictions_first_flight &lt;dbl&gt;, predictions_fit &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">walk</span>(models<span class="sc">$</span>plot, print) <span class="co"># print every plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-2-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-2-4.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="re-build-ggplot-objects" class="level3">
+<h3 class="anchored" data-anchor-id="re-build-ggplot-objects">Re-build ggplot objects</h3>
+<p>Many R packages will automatically produce plots that we can use for publications or other data visualization needs. However, often the look and feel of these plots can be lacking, or we want to add our own styling to a plot. But given that we’ve already produced the plot from a package function, how do we “rebuild” it? We can peel open the plot object, grab the data, and simply re-plot it!</p>
+<p>We’ll use our mayfly example above to re-plot for Baetidae:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Grab one stored plot and "build" it</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> models<span class="sc">$</span>plot[[<span class="dv">1</span>]]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>p.built <span class="ot">&lt;-</span> <span class="fu">ggplot_build</span>(p)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot_build() returns a list. The useful parts:</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   p.built$data       -&gt; one data frame per layer, in the order the layers were added</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   p.built$plot$data  -&gt; the original data frame passed to ggplot()</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   p.built$layout     -&gt; axis ranges, panels, etc.</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>points.df <span class="ot">&lt;-</span> p.built<span class="sc">$</span>data[[<span class="dv">1</span>]] <span class="sc">%&gt;%</span> <span class="co"># layer 1 = geom_point</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">year =</span> x, <span class="at">first_flight =</span> y)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>line.df <span class="ot">&lt;-</span> p.built<span class="sc">$</span>data[[<span class="dv">2</span>]] <span class="sc">%&gt;%</span> <span class="co"># layer 2 = geom_line</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">year =</span> x, <span class="at">fit =</span> y)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull the family name and slope from the nested data frame for labeling</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>fam <span class="ot">&lt;-</span> models<span class="sc">$</span>family[[<span class="dv">1</span>]]</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>slope <span class="ot">&lt;-</span> models<span class="sc">$</span>slope[[<span class="dv">1</span>]]</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Replot with a more polished look</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> points.df,</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> first_flight),</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span>,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">stroke =</span> <span class="fl">0.4</span>,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"#E9A23B"</span>,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.85</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> line.df,</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> fit),</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#2E4057"</span>,</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.4</span>,</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">lineend =</span> <span class="st">"round"</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"label"</span>,</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">max</span>(line.df<span class="sc">$</span>year),</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">max</span>(points.df<span class="sc">$</span>first_flight),</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>,</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="dv">1</span>,</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"Change of "</span>, <span class="fu">abs</span>(<span class="fu">round</span>(slope <span class="sc">*</span> <span class="dv">10</span>, <span class="dv">1</span>)), <span class="st">" days per decade"</span>),</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="st">"sans"</span>,</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.8</span>,</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#2E4057"</span>,</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1980</span>, <span class="dv">2020</span>, <span class="at">by =</span> <span class="dv">10</span>),</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.02</span>)</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> fam,</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"First flight date of Baetidae has shifted ~16 days earlier over four decades"</span>,</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"First flight (day of year)"</span>,</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Points = observations; line = linear model fit"</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(</span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>      <span class="at">face =</span> <span class="st">"bold.italic"</span>,</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">17</span>,</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"#2E4057"</span></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"gray40"</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">12</span>)),</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"gray55"</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.caption.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"gray30"</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">r =</span> <span class="dv">8</span>)),</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"gray40"</span>),</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major.y =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"gray90"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>),</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#FBFAF7"</span>, <span class="at">color =</span> <span class="cn">NA</span>),</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">15</span>)</span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="my-favorite-r-packages" class="level3">
+<h3 class="anchored" data-anchor-id="my-favorite-r-packages">My favorite R packages</h3>
+<p>These packages are particularly useful for ecological analyses involving generalized linear models (GLMs), generalized linear mixed models (GLMMs), model diagnostics, statistical inference, and visualization.</p>
+<p>They also work well together: you can fit a model with <code>glmmTMB</code> or <code>lme4</code>, evaluate it with <code>performance</code>, calculate interpretable effects with <code>marginaleffects</code>, and visualize results with <code>sjPlot</code>.</p>
+<section id="marginaleffects" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="marginaleffects"><code>marginaleffects</code></h4>
+<p><strong>Purpose:</strong> Estimate, summarize, compare, and visualize model predictions and marginal effects. Particularly useful for interpreting complex models, including interactions and nonlinear relationships.</p>
+<p>Example applications:</p>
+<ul>
+<li>Estimate the effect of habitat type on animal abundance.</li>
+<li>Calculate predicted species occupancy across temperature gradients.</li>
+<li>Compare treatment effects while accounting for other variables.</li>
+<li>Interpret interactions between land use and climate.</li>
+<li>Calculate marginal effects and contrasts between groups.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Predicted abundance across habitat types</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predictions</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  model,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> <span class="fu">datagrid</span>(<span class="at">habitat =</span> unique)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+     habitat Estimate Std. Error    z Pr(&gt;|z|)    S 2.5 % 97.5 %
+ Agriculture    13.68      1.702 8.04   &lt;0.001 50.0  10.3  17.02
+ Prairie        23.45      2.888 8.12   &lt;0.001 50.9  17.8  29.11
+ Urban           7.19      0.913 7.87   &lt;0.001 48.0   5.4   8.98
+
+Type: response</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average marginal effects</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">avg_slopes</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+        Term              Contrast Estimate Std. Error     z Pr(&gt;|z|)    S
+ habitat     Prairie - Agriculture    11.44      3.854  2.97    0.003  8.4
+ habitat     Urban - Agriculture      -7.04      2.138 -3.29   &lt;0.001 10.0
+ temperature dY/dX                     1.15      0.269  4.27   &lt;0.001 15.6
+   2.5 % 97.5 %
+   3.885  18.99
+ -11.233  -2.85
+   0.622   1.68
+
+Type: response</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare habitat types</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">comparisons</span>(</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  model,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="st">"habitat"</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+              Contrast Estimate Std. Error     z Pr(&gt;|z|)    S  2.5 % 97.5 %
+ Prairie - Agriculture    11.65       3.91  2.98  0.00287  8.4   3.99  19.31
+ Prairie - Agriculture     8.29       3.11  2.67  0.00761  7.0   2.20  14.38
+ Prairie - Agriculture    14.39       5.12  2.81  0.00490  7.7   4.37  24.42
+ Prairie - Agriculture    14.29       5.06  2.82  0.00477  7.7   4.37  24.21
+ Prairie - Agriculture    13.93       4.89  2.85  0.00435  7.8   4.35  23.51
+--- 590 rows omitted. See ?print.marginaleffects ---
+ Urban - Agriculture      -9.58       3.16 -3.03  0.00245  8.7 -15.78  -3.38
+ Urban - Agriculture      -8.45       2.50 -3.38  &lt; 0.001 10.4 -13.35  -3.54
+ Urban - Agriculture      -9.50       3.10 -3.07  0.00215  8.9 -15.57  -3.43
+ Urban - Agriculture     -10.68       4.35 -2.46  0.01405  6.2 -19.21  -2.16
+ Urban - Agriculture      -8.54       2.53 -3.37  &lt; 0.001 10.4 -13.51  -3.58
+Term: habitat
+Type: response</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize predictions</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_predictions</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  model,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="st">"habitat"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">vcov =</span> <span class="cn">TRUE</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<p><br></p>
+<section id="sjplot" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="sjplot"><code>sjPlot</code></h4>
+<p><strong>Purpose:</strong> Create publication-ready tables and visualizations of statistical models. Particularly useful for presenting model results without manually extracting and formatting coefficients.</p>
+<p>Common applications:</p>
+<ul>
+<li>Create regression coefficient tables.</li>
+<li>Visualize fixed effects from mixed models.</li>
+<li>Plot interactions between environmental predictors.</li>
+<li>Compare results across multiple models.</li>
+<li>Generate descriptive summary tables.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Regression results table</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tab_model</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table style="border-collapse:collapse; border:none;">
+<tbody><tr>
+<th style="border-top: double; text-align:center; font-style:normal; font-weight:bold; padding:0.2cm;  text-align:left; ">&nbsp;</th>
+<th colspan="3" style="border-top: double; text-align:center; font-style:normal; font-weight:bold; padding:0.2cm; ">abundance</th>
+</tr>
+<tr>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  text-align:left; ">Predictors</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">Incidence Rate Ratios</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">CI</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">p</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">(Intercept)</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">3.66</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">1.41&nbsp;–&nbsp;9.51</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "><strong>0.008</strong></td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">habitat [Prairie]</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.88</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.19&nbsp;–&nbsp;4.01</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.866</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">habitat [Urban]</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.41</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.10&nbsp;–&nbsp;1.69</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.215</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">temperature</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">1.06</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">1.02&nbsp;–&nbsp;1.10</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "><strong>0.004</strong></td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">habitat [Prairie] ×<br>temperature</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">1.03</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.97&nbsp;–&nbsp;1.09</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.377</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">habitat [Urban] ×<br>temperature</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">1.01</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.96&nbsp;–&nbsp;1.07</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">0.711</td>
+</tr>
+<tr>
+<td colspan="4" style="font-weight:bold; text-align:left; padding-top:.8em;">Random Effects</td>
+</tr>
+
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">σ<sup>2</sup></td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.44</td>
+</tr>
+
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub> <sub>site</sub></td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.10</td>
+
+</tr><tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.18</td>
+
+</tr><tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">N <sub>site</sub></td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">30</td>
+</tr><tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm; border-top:1px solid;">Observations</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left; border-top:1px solid;" colspan="3">300</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">Marginal R<sup>2</sup> / Conditional R<sup>2</sup></td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">0.346 / 0.462</td>
+</tr>
+
+</tbody></table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot model coefficients</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_model</span>(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  model,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"est"</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead.
+ℹ The deprecated feature was likely used in the sjPlot package.
+  Please report the issue at &lt;https://github.com/strengejacke/sjPlot/issues&gt;.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot interactions</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_model</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  model,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"int"</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">"temperature"</span>, <span class="st">"habitat"</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>You are calculating adjusted predictions on the population-level (i.e.
+  `type = "fixed"`) for a *generalized* linear mixed model.
+  This may produce biased estimates due to Jensen's inequality. Consider
+  setting `bias_correction = TRUE` to correct for this bias.
+  See also the documentation of the `bias_correction` argument.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Some of the focal terms are of type `character`. This may lead to
+  unexpected results. It is recommended to convert these variables to
+  factors before fitting the model.
+  The following variables are of type character: `habitat`</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring unknown labels:
+• linetype : "temperature"
+• shape : "temperature"</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="w12-content_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-easystats-ecosystem" class="level3">
+<h3 class="anchored" data-anchor-id="the-easystats-ecosystem">The <code>easystats</code> ecosystem</h3>
+<p>The <code>easystats</code> project is a collection of interoperable R packages designed to simplify the statistical workflow, from data preparation and modeling to diagnostics, interpretation, and reporting. All implemented using Tidy data principles!</p>
+<p>The core packages are:</p>
+<section id="bayestestr" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="bayestestr"><code>bayestestR</code></h4>
+<p><strong>Purpose:</strong> Tools for describing and interpreting Bayesian statistical models.</p>
+<p>Useful for:</p>
+<ul>
+<li>Calculating posterior probabilities.</li>
+<li>Credible intervals.</li>
+<li>Bayesian hypothesis testing.</li>
+<li>Bayes factors.</li>
+<li>Summarizing posterior distributions.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="correlation" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="correlation"><code>correlation</code></h4>
+<p><strong>Purpose:</strong> Calculate and explore relationships between variables using a variety of correlation methods.</p>
+<p>Useful for:</p>
+<ul>
+<li>Pearson and Spearman correlations.</li>
+<li>Partial correlations.</li>
+<li>Robust correlations.</li>
+<li>Bayesian correlations.</li>
+<li>Correlation matrices.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="datawizard" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="datawizard"><code>datawizard</code></h4>
+<p><strong>Purpose:</strong> Data preparation, cleaning, transformation, and manipulation.</p>
+<p>Useful for:</p>
+<ul>
+<li>Standardizing variables.</li>
+<li>Rescaling and normalizing data.</li>
+<li>Recoding variables.</li>
+<li>Handling missing values.</li>
+<li>Transforming data between formats.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="effectsize" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="effectsize"><code>effectsize</code></h4>
+<p><strong>Purpose:</strong> Calculate and interpret effect sizes and standardized measures of association.</p>
+<p>Useful for:</p>
+<ul>
+<li>Cohen’s d.&nbsp;</li>
+<li>Eta-squared and partial eta-squared.</li>
+<li>Standardized regression coefficients.</li>
+<li>Odds ratios.</li>
+<li>Effect size conversions.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="modelbased" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="modelbased"><code>modelbased</code></h4>
+<p><strong>Purpose:</strong> Estimate model-based predictions, marginal means, contrasts, and effects.</p>
+<p>Useful for:</p>
+<ul>
+<li>Predicted values.</li>
+<li>Estimated marginal means.</li>
+<li>Pairwise comparisons.</li>
+<li>Contrasts between treatments.</li>
+<li>Visualizing model-based relationships.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="parameters" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="parameters"><code>parameters</code></h4>
+<p><strong>Purpose:</strong> Extract, summarize, and format statistical model parameters.</p>
+<p>Useful for:</p>
+<ul>
+<li>Extracting regression coefficients.</li>
+<li>Calculating confidence intervals.</li>
+<li>Standardizing coefficients.</li>
+<li>Summarizing model parameters.</li>
+<li>Comparing coefficients across models.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">model_parameters</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># Fixed Effects
+
+Parameter                       | Log-Mean |   SE |        95% CI |     z |     p
+---------------------------------------------------------------------------------
+(Intercept)                     |     1.30 | 0.49 | [ 0.34, 2.25] |  2.66 | 0.008
+habitat [Prairie]               |    -0.13 | 0.78 | [-1.65, 1.39] | -0.17 | 0.866
+habitat [Urban]                 |    -0.90 | 0.73 | [-2.33, 0.53] | -1.24 | 0.215
+temperature                     |     0.05 | 0.02 | [ 0.02, 0.09] |  2.88 | 0.004
+habitat [Prairie] × temperature |     0.03 | 0.03 | [-0.03, 0.09] |  0.88 | 0.377
+habitat [Urban] × temperature   |     0.01 | 0.03 | [-0.04, 0.06] |  0.37 | 0.711
+
+# Dispersion
+
+Parameter   | Coefficient |       95% CI
+----------------------------------------
+(Intercept) |        2.01 | [1.66, 2.45]
+
+# Random Effects Variances
+
+Parameter            | Coefficient |       95% CI
+-------------------------------------------------
+SD (Intercept: site) |        0.31 | [0.21, 0.47]</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Uncertainty intervals (equal-tailed) and p-values (two-tailed) computed
+  using a Wald z-distribution approximation.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+The model has a log- or logit-link. Consider using `exponentiate =
+  TRUE` to interpret coefficients as ratios.</code></pre>
+</div>
+</div>
+</section>
+<p><br></p>
+<section id="performance" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="performance"><code>performance</code></h4>
+<p><strong>Purpose:</strong> Evaluate statistical model performance, assumptions, and diagnostics. One of the most useful packages for checking whether your ecological models are behaving appropriately.</p>
+<p>Common applications:</p>
+<ul>
+<li>Assess model fit.</li>
+<li>Check multicollinearity among environmental predictors.</li>
+<li>Evaluate overdispersion in count models.</li>
+<li>Assess model assumptions.</li>
+<li>Calculate R² for mixed models.</li>
+<li>Identify influential observations.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall model assessment</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_model</span>(model, <span class="at">panel =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Multicollinearity</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">check_collinearity</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Model has interaction terms. VIFs might be inflated.
+  Try to center the variables used for the interaction, or check
+  multicollinearity among predictors of a model without interaction terms.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># Check for Multicollinearity
+
+Low Correlation
+
+        Term  VIF       VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+ temperature 2.49 [  2.11,   2.83]     1.58      0.40     [0.35, 0.47]
+
+High Correlation
+
+                Term    VIF       VIF 95% CI adj. VIF Tolerance
+             habitat 364.53 [304.07, 419.89]     4.37  2.74e-03
+ habitat:temperature 402.23 [335.52, 463.32]     4.48  2.49e-03
+ Tolerance 95% CI
+     [0.00, 0.00]
+     [0.00, 0.00]</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Overdispersion</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_overdispersion</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># Overdispersion test (using simulated residuals)
+
+ dispersion ratio = 1.206
+          p-value = 0.304</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>No overdispersion detected.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Model R-squared</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">r2</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># R2 for Mixed Models
+
+  Conditional R2: 0.462
+     Marginal R2: 0.346</code></pre>
+</div>
+</div>
+</section>
+<p><br></p>
+<section id="report" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="report"><code>report</code></h4>
+<p><strong>Purpose:</strong> Automatically generate textual summaries of statistical analyses and model results.</p>
+<p>Useful for: - Generating statistical summaries. - Creating text descriptions of model results. - Reporting coefficients and effect sizes.<br>
+- Producing reproducible statistical reports.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>We fitted a negative-binomial mixed model (estimated using ML and nlminb
+optimizer) to predict abundance with habitat and temperature (formula:
+abundance ~ habitat * temperature). The model included site as random effect
+(formula: ~1 | site). The model's total explanatory power is substantial
+(conditional R2 = 0.46) and the part related to the fixed effects alone
+(marginal R2) is of 0.35. The model's intercept, corresponding to habitat =
+Agriculture and temperature = 0, is at 1.30 (95% CI [0.34, 2.25], p = 0.008).
+Within this model:
+
+  - The effect of habitat [Prairie] is statistically non-significant and negative
+(beta = -0.13, 95% CI [-1.65, 1.39], p = 0.866)
+  - The effect of habitat [Urban] is statistically non-significant and negative
+(beta = -0.90, 95% CI [-2.33, 0.53], p = 0.215)
+  - The effect of temperature is statistically significant and positive (beta =
+0.05, 95% CI [0.02, 0.09], p = 0.004)
+  - The effect of habitat [Prairie] × temperature is statistically
+non-significant and positive (beta = 0.03, 95% CI [-0.03, 0.09], p = 0.377)
+  - The effect of habitat [Urban] × temperature is statistically non-significant
+and positive (beta = 0.01, 95% CI [-0.04, 0.06], p = 0.711)
+
+Standardized parameters were obtained by fitting the model on a standardized
+version of the dataset. 95% Confidence Intervals (CIs) and p-values were
+computed using a Wald z-distribution approximation.</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use with caution! This is a great starting place for reporting stats out, but the way we report stats varys greatly by discipline and journal/audience.</p>
+</div>
+</div>
+</section>
+<p><br></p>
+<section id="see" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="see"><code>see</code></h4>
+<p><strong>Purpose:</strong> Visualization companion for the easystats ecosystem.</p>
+<p>Useful for:</p>
+<ul>
+<li>Visualizing model diagnostics.</li>
+<li>Plotting regression coefficients.</li>
+<li>Visualizing Bayesian distributions.</li>
+<li>Plotting model comparisons.</li>
+<li>Visualizing correlation matrices and effect sizes.</li>
+</ul>
+</section>
+<p><br></p>
+<section id="easystats" class="level4 content-callout2">
+<h4 class="anchored" data-anchor-id="easystats"><code>easystats</code></h4>
+<p><strong>Purpose:</strong> Meta-package that installs and loads the entire easystats ecosystem. Rather than installing and loading each package individually:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"easystats"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(easystats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<p><strong>Useful documentation:</strong> <a href="https://easystats.github.io/easystats/">easystats project website</a>, which links to documentation and tutorials for every package.</p>
+</section>
+</section>
+<section id="my-favorite-papers-on-statistics-methods-etc." class="level2">
+<h2 class="anchored" data-anchor-id="my-favorite-papers-on-statistics-methods-etc.">My favorite papers on statistics, methods, etc.</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">Reference</th>
+<th style="text-align: center;">Link to Paper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Wysocki, A. C., Lawson, K. M. &amp; Rhemtulla, M. Statistical control requires causal justification. <em>Adv. Methods Pract. Psychol. Sci.</em> <strong>5</strong>, 25152459221095823 (2022).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1177/25152459221095823" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Marshall, D. J. Principles of experimental design for ecology and evolution. <em>Ecol. Lett.</em> <strong>27</strong>, e14400 (2024).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1111/ele.14400" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Popovic, G. <em>et al.</em> Four principles for improved statistical ecology. <em>Methods Ecol. Evol.</em> (2024).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1111/2041-210X.14270" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Schoeman, D. S. <em>et al.</em> Demystifying global climate models for use in the life sciences. <em>Trends Ecol. Evol.</em> <strong>38</strong>, 843–858 (2023).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1016/j.tree.2023.04.005" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Davis, A. J. &amp; Kay, S. Writing statistical methods for ecologists. <em>Ecosphere</em> <strong>14</strong>, e4539 (2023).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1002/ecs2.4539" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Spake, R. <em>et al.</em> Understanding ‘it depends’ in ecology: a guide to hypothesising, visualising and interpreting statistical interactions. <em>Biol. Rev.</em> (2023).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1111/brv.12939" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Tredennick, A. T., Hooker, G., Ellner, S. P. &amp; Adler, P. B. A practical guide to selecting models for exploration, inference, and prediction in ecology. <em>Ecology</em> <strong>102</strong>, e03336 (2021).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1002/ecy.3336" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Pedersen, E. J., Miller, D. L., Simpson, G. L. &amp; Ross, N. Hierarchical generalized additive models in ecology: an introduction with mgcv. <em>PeerJ</em> <strong>7</strong>, e6876 (2019).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.7717/peerj.6876" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Silk, M. J., Harrison, X. A. &amp; Hodgson, D. J. Perils and pitfalls of mixed-effects regression models in biology. <em>PeerJ</em> <strong>8</strong>, e9522 (2020).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.7717/peerj.9522" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Harrison, X. A. <em>et al.</em> A brief introduction to mixed effects modelling and multi-model inference in ecology. <em>PeerJ</em> <strong>6</strong>, e4794 (2018).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.7717/peerj.4794" class="btn btn-primary">Read paper</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Dushoff, J., Kain, M. P. &amp; Bolker, B. M. I can see clearly now: reinterpreting statistical significance. <em>Methods Ecol. Evol.</em> <strong>10</strong>, 756–759 (2019).</td>
+<td style="text-align: center;"><a href="https://doi.org/10.1111/2041-210X.13159" class="btn btn-primary">Read paper</a></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

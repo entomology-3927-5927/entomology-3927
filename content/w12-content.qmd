@@ -12,35 +12,527 @@ format:
 :::: content-callout1
 ## Readings
 
--   {{< fa file-code >}} [R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 23: Hierarchical Data](https://r4ds.hadley.nz/rectangling.html)
--   {{< fa file-code >}} [R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. Chapter 24: Webscraping](https://r4ds.hadley.nz/webscraping.html)
 
 ### Online/optional extras
 
--   {{< fa file-code >}} [Hands-On Programming with R written by Garret Grolemund. Chapter 11: Loops](https://rstudio-education.github.io/hopr/loops.html)
--   {{< fa file-code >}} [Hands-On Programming with R written by Garret Grolemund. Chapter 12: Speed](https://rstudio-education.github.io/hopr/speed.html)
 
 ## Questions/topics we'll address this week
 
-1.  What is a data API?
-2.  Local vs network (or online) storage of data files
-3.  What are some best practices for ensuring project data are accessible?
+1.  Tips, tricks, and hacks that I use in my workflows
 
-## Slides
-
-[{{< fa up-right-from-square >}} Open slides in full screen mode](slides/w11-slides.html){.btn .btn-primary role="button"} [{{< fa file-pdf >}} Download slides as a PDF](slides/w11-slides.html?print-pdf){.btn .btn-primary role="button"}
-
-<iframe src="slides/w11-slides.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;">
-
-</iframe>
-
-::: callout-tip
-**Tip**: If you type <kbd>?</kbd> (or <kbd>shift</kbd> + <kbd>/</kbd>) while going through the slides, you can see a list of special slide-specific commands.
-:::
 ::::
 
 </br>
 
-```{r include=FALSE}
+## 📦 Packages we'll need
+
+```{r include=TRUE, warning=FALSE, message=FALSE}
 library(tidyverse)
+library(glmmTMB)
+library(easystats)
+library(sjPlot)
+library(marginaleffects)
 ```
+
+
+## Helpful tips & tricks
+
+### Nesting data frames
+When we're conducting data summaries or analyses for multiple different groups, we often need to create A LOT of R objects (plots, models, data frames) for each one of our groups. This can lead to a cluttered and confusing environment and makes us have to be very careful with our naming conventions so that we don't lose anything or accidentally overwrite/duplicate objects between groups. 
+
+A neat way around this is to utilize the tidyverse's *nested data frames*. Nesting data frames allows you to put R objects inside of rows and columns by groups (e.g., instead of having numerical data in each cell, we have model or plot objects). 
+
+For example, if we have multiple families of mayfly that we want to fit statistical models and create data summaries/visualizations for, we can create a nested data frame by family, and then use the `map()` function we discussed a couple of weeks ago to *vectorize* our models and plot functions! 
+
+```{r}
+# Simulated data: first flight date of 3 mayfly families over time
+set.seed(42)
+mayfly.df <- expand_grid(
+  family = c("Baetidae", "Ephemerellidae", "Heptageniidae"),
+  year = 1980:2020
+) %>%
+  mutate(
+    trend = case_when(
+      family == "Baetidae" ~ -0.30,
+      family == "Ephemerellidae" ~ -0.10,
+      family == "Heptageniidae" ~ 0.05
+    ),
+    first_flight = 120 + trend * (year - 1980) + rnorm(n(), mean = 0, sd = 4)
+  )
+
+# Nested modeling workflow
+models <- mayfly.df %>%
+  # 1. One row per family; each family' data is stored in a list-column
+  nest(.by = family, data = everything()) %>%
+  mutate(
+    # 2. Fit a linear model to each family' data
+    lm_fit = map(data, ~ lm(first_flight ~ year, data = .x)),
+
+    # 3. Pull out single numbers per model (map_dbl returns regular columns)
+    slope = map_dbl(lm_fit, ~ coef(.x)["year"]),
+    r_squared = map_dbl(lm_fit, ~ summary(.x)$r.squared),
+
+    # 4. Add model predictions to each family' data
+    predictions = map2(
+      lm_fit,
+      data,
+      ~ .y %>%
+        mutate(fit = predict(.x))
+    ),
+
+    # 5. Make one plot per family from its predictions
+    plot = map2(
+      predictions,
+      family,
+      ~ ggplot(.x, aes(x = year)) +
+        geom_point(aes(y = first_flight), alpha = 0.5) +
+        geom_line(aes(y = fit), color = "steelblue", linewidth = 1) +
+        labs(title = .y, x = "Year", y = "First flight (day of year)") +
+        theme_bw()
+    )
+  )
+
+# Working with the results
+models # one row per family, with list-columns
+
+models %>% select(family, slope, r_squared) # quick comparison table
+
+models$plot[[1]] # view the plot for the 1st family
+
+models %>% # unnest predictions into one data frame
+  select(family, predictions) %>%
+  unnest(predictions, names_sep = "_")
+
+walk(models$plot, print) # print every plot
+```
+
+
+### Re-build ggplot objects
+Many R packages will automatically produce plots that we can use for publications or other data visualization needs. However, often the look and feel of these plots can be lacking, or we want to add our own styling to a plot. But given that we've already produced the plot from a package function, how do we "rebuild" it? We can peel open the plot object, grab the data, and simply re-plot it!
+
+We'll use our mayfly example above to re-plot for Baetidae:
+
+```{r}
+# Grab one stored plot and "build" it
+p <- models$plot[[1]]
+p.built <- ggplot_build(p)
+
+# ggplot_build() returns a list. The useful parts:
+#   p.built$data       -> one data frame per layer, in the order the layers were added
+#   p.built$plot$data  -> the original data frame passed to ggplot()
+#   p.built$layout     -> axis ranges, panels, etc.
+
+points.df <- p.built$data[[1]] %>% # layer 1 = geom_point
+  select(year = x, first_flight = y)
+
+line.df <- p.built$data[[2]] %>% # layer 2 = geom_line
+  select(year = x, fit = y)
+
+# Pull the family name and slope from the nested data frame for labeling
+fam <- models$family[[1]]
+slope <- models$slope[[1]]
+
+# Replot with a more polished look
+ggplot() +
+  geom_point(
+    data = points.df,
+    aes(x = year, y = first_flight),
+    shape = 21,
+    size = 3,
+    stroke = 0.4,
+    fill = "#E9A23B",
+    color = "white",
+    alpha = 0.85
+  ) +
+  geom_line(
+    data = line.df,
+    aes(x = year, y = fit),
+    color = "#2E4057",
+    linewidth = 1.4,
+    lineend = "round"
+  ) +
+  annotate(
+    "label",
+    x = max(line.df$year),
+    y = max(points.df$first_flight),
+    hjust = 1,
+    vjust = 1,
+    label = paste0("Change of ", abs(round(slope * 10, 1)), " days per decade"),
+    family = "sans",
+    size = 3.8,
+    color = "#2E4057",
+    fill = "white"
+  ) +
+  scale_x_continuous(
+    breaks = seq(1980, 2020, by = 10),
+    expand = expansion(mult = 0.02)
+  ) +
+  labs(
+    title = fam,
+    subtitle = "First flight date of Baetidae has shifted ~16 days earlier over four decades",
+    x = NULL,
+    y = "First flight (day of year)",
+    caption = "Points = observations; line = linear model fit"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(
+      face = "bold.italic",
+      size = 17,
+      color = "#2E4057"
+    ),
+    plot.subtitle = element_text(color = "gray40", margin = margin(b = 12)),
+    plot.caption = element_text(color = "gray55", size = 9, hjust = 0),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    axis.title.y = element_text(color = "gray30", margin = margin(r = 8)),
+    axis.text = element_text(color = "gray40"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_line(color = "gray90", linewidth = 0.4),
+    plot.background = element_rect(fill = "#FBFAF7", color = NA),
+    plot.margin = margin(15, 20, 10, 15)
+  )
+```
+
+### My favorite R packages
+
+```{r echo=FALSE, output=FALSE}
+set.seed(123)
+
+# Sampling sites
+n_sites <- 30
+
+sites <- tibble(
+  site = factor(seq_len(n_sites)),
+  habitat = rep(
+    c("Prairie", "Agriculture", "Urban"),
+    each = 10
+  ),
+  site_effect = rnorm(n_sites, 0, 0.35)
+)
+
+# Sampling observations
+bees <- crossing(
+  site = sites$site,
+  visit = 1:10
+) |>
+  left_join(sites, by = "site") |>
+  mutate(
+    temperature = rnorm(n(), 25, 4),
+
+    # Simulate expected bee abundance
+    log_abundance = 2.5 +
+      case_when(
+        habitat == "Prairie" ~ 0.7,
+        habitat == "Agriculture" ~ 0,
+        habitat == "Urban" ~ -0.4
+      ) +
+      0.06 * (temperature - 25) +
+      site_effect,
+
+    # Generate count data
+    abundance = rnbinom(
+      n(),
+      mu = exp(log_abundance),
+      size = 2
+    )
+  ) |>
+  select(
+    site,
+    visit,
+    habitat,
+    temperature,
+    abundance
+  )
+
+
+model <- glmmTMB(
+  abundance ~ habitat * temperature + (1 | site),
+  family = nbinom2,
+  data = bees
+)
+```
+
+
+These packages are particularly useful for ecological analyses involving generalized linear models (GLMs), generalized linear mixed models (GLMMs), model diagnostics, statistical inference, and visualization.
+
+They also work well together: you can fit a model with `glmmTMB` or `lme4`, evaluate it with `performance`, calculate interpretable effects with `marginaleffects`, and visualize results with `sjPlot`.
+
+:::{.content-callout2}
+#### `marginaleffects`
+
+**Purpose:** Estimate, summarize, compare, and visualize model predictions and marginal effects. Particularly useful for interpreting complex models, including interactions and nonlinear relationships.
+
+Example applications: 
+
+- Estimate the effect of habitat type on animal abundance. 
+- Calculate predicted species occupancy across temperature gradients. 
+- Compare treatment effects while accounting for other variables. 
+- Interpret interactions between land use and climate. 
+- Calculate marginal effects and contrasts between groups.
+
+```{r warning=FALSE}
+# Predicted abundance across habitat types
+predictions(
+  model,
+  newdata = datagrid(habitat = unique)
+)
+
+# Average marginal effects
+avg_slopes(model)
+
+# Compare habitat types
+comparisons(
+  model,
+  variables = "habitat"
+)
+
+# Visualize predictions
+plot_predictions(
+  model,
+  condition = "habitat",
+  vcov = TRUE
+)
+```
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `sjPlot`
+
+**Purpose:** Create publication-ready tables and visualizations of statistical models. Particularly useful for presenting model results without manually extracting and formatting coefficients.
+
+Common applications: 
+
+- Create regression coefficient tables. 
+- Visualize fixed effects from mixed models. 
+- Plot interactions between environmental predictors. 
+- Compare results across multiple models. 
+- Generate descriptive summary tables.
+
+```{r}
+# Regression results table
+tab_model(model)
+
+# Plot model coefficients
+plot_model(
+  model,
+  type = "est"
+)
+
+# Plot interactions
+plot_model(
+  model,
+  type = "int",
+  terms = c("temperature", "habitat")
+)
+```
+:::
+
+### The `easystats` ecosystem
+
+The `easystats` project is a collection of interoperable R packages designed to simplify the statistical workflow, from data preparation and modeling to diagnostics, interpretation, and reporting. All implemented using Tidy data principles!
+
+The core packages are:
+
+:::{.content-callout2}
+#### `bayestestR`
+
+**Purpose:** Tools for describing and interpreting Bayesian statistical models.
+
+Useful for: 
+
+- Calculating posterior probabilities. 
+- Credible intervals. 
+- Bayesian hypothesis testing. 
+- Bayes factors. 
+- Summarizing posterior distributions.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `correlation`
+
+**Purpose:** Calculate and explore relationships between variables using a variety of correlation methods.
+
+Useful for: 
+
+- Pearson and Spearman correlations. 
+- Partial correlations. 
+- Robust correlations. 
+- Bayesian correlations. 
+- Correlation matrices.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `datawizard`
+
+**Purpose:** Data preparation, cleaning, transformation, and manipulation.
+
+Useful for: 
+
+- Standardizing variables. 
+- Rescaling and normalizing data. 
+- Recoding variables. 
+- Handling missing values. 
+- Transforming data between formats.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `effectsize`
+
+**Purpose:** Calculate and interpret effect sizes and standardized measures of association.
+
+Useful for: 
+
+- Cohen's d. 
+- Eta-squared and partial eta-squared. 
+- Standardized regression coefficients. 
+- Odds ratios. 
+- Effect size conversions.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `modelbased`
+
+**Purpose:** Estimate model-based predictions, marginal means, contrasts, and effects.
+
+Useful for: 
+
+- Predicted values. 
+- Estimated marginal means. 
+- Pairwise comparisons. 
+- Contrasts between treatments. 
+- Visualizing model-based relationships.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `parameters`
+
+**Purpose:** Extract, summarize, and format statistical model parameters.
+
+Useful for: 
+
+- Extracting regression coefficients. 
+- Calculating confidence intervals. 
+- Standardizing coefficients. 
+- Summarizing model parameters. 
+- Comparing coefficients across models.
+
+```{r}
+model_parameters(model)
+```
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `performance`
+
+**Purpose:** Evaluate statistical model performance, assumptions, and diagnostics. One of the most useful packages for checking whether your ecological models are behaving appropriately.
+
+Common applications: 
+
+- Assess model fit. 
+- Check multicollinearity among environmental predictors. 
+- Evaluate overdispersion in count models. 
+- Assess model assumptions. 
+- Calculate R² for mixed models. 
+- Identify influential observations.
+
+```{r}
+# Overall model assessment
+check_model(model, panel = FALSE)
+
+# Multicollinearity
+check_collinearity(model)
+
+# Overdispersion
+check_overdispersion(model)
+
+# Model R-squared
+r2(model)
+```
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `report`
+
+**Purpose:** Automatically generate textual summaries of statistical analyses and model results.
+
+Useful for: 
+- Generating statistical summaries. 
+- Creating text descriptions of model results. 
+- Reporting coefficients and effect sizes.  
+- Producing reproducible statistical reports.
+
+```{r}
+report(model)
+```
+
+:::{.callout-caution}
+Use with caution! This is a great starting place for reporting stats out, but the way we report stats varys greatly by discipline and journal/audience.
+:::
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `see`
+
+**Purpose:** Visualization companion for the easystats ecosystem. 
+
+Useful for: 
+
+- Visualizing model diagnostics. 
+- Plotting regression coefficients. 
+- Visualizing Bayesian distributions. 
+- Plotting model comparisons. 
+- Visualizing correlation matrices and effect sizes.
+:::
+
+</br>
+
+:::{.content-callout2}
+#### `easystats`
+
+**Purpose:** Meta-package that installs and loads the entire easystats ecosystem. Rather than installing and loading each package individually:
+
+```{r eval=FALSE}
+install.packages("easystats")
+
+library(easystats)
+```
+:::
+
+**Useful documentation:** [easystats project website](https://easystats.github.io/easystats/), which links to documentation and tutorials for every package.
+
+
+## My favorite papers on statistics, methods, etc.
+
+| # | Reference | Link to Paper |
+|:--:|:---|:--:|
+| 1 | Wysocki, A. C., Lawson, K. M. & Rhemtulla, M. Statistical control requires causal justification. *Adv. Methods Pract. Psychol. Sci.* **5**, 25152459221095823 (2022). | [Read paper](https://doi.org/10.1177/25152459221095823){.btn .btn-primary} |
+| 2 | Marshall, D. J. Principles of experimental design for ecology and evolution. *Ecol. Lett.* **27**, e14400 (2024). | [Read paper](https://doi.org/10.1111/ele.14400){.btn .btn-primary} |
+| 3 | Popovic, G. *et al.* Four principles for improved statistical ecology. *Methods Ecol. Evol.* (2024). | [Read paper](https://doi.org/10.1111/2041-210X.14270){.btn .btn-primary} |
+| 4 | Schoeman, D. S. *et al.* Demystifying global climate models for use in the life sciences. *Trends Ecol. Evol.* **38**, 843–858 (2023). | [Read paper](https://doi.org/10.1016/j.tree.2023.04.005){.btn .btn-primary} |
+| 5 | Davis, A. J. & Kay, S. Writing statistical methods for ecologists. *Ecosphere* **14**, e4539 (2023). | [Read paper](https://doi.org/10.1002/ecs2.4539){.btn .btn-primary} |
+| 6 | Spake, R. *et al.* Understanding ‘it depends’ in ecology: a guide to hypothesising, visualising and interpreting statistical interactions. *Biol. Rev.* (2023). | [Read paper](https://doi.org/10.1111/brv.12939){.btn .btn-primary} |
+| 7 | Tredennick, A. T., Hooker, G., Ellner, S. P. & Adler, P. B. A practical guide to selecting models for exploration, inference, and prediction in ecology. *Ecology* **102**, e03336 (2021). | [Read paper](https://doi.org/10.1002/ecy.3336){.btn .btn-primary} |
+| 8 | Pedersen, E. J., Miller, D. L., Simpson, G. L. & Ross, N. Hierarchical generalized additive models in ecology: an introduction with mgcv. *PeerJ* **7**, e6876 (2019). | [Read paper](https://doi.org/10.7717/peerj.6876){.btn .btn-primary} |
+| 9 | Silk, M. J., Harrison, X. A. & Hodgson, D. J. Perils and pitfalls of mixed-effects regression models in biology. *PeerJ* **8**, e9522 (2020). | [Read paper](https://doi.org/10.7717/peerj.9522){.btn .btn-primary} |
+| 10 | Harrison, X. A. *et al.* A brief introduction to mixed effects modelling and multi-model inference in ecology. *PeerJ* **6**, e4794 (2018). | [Read paper](https://doi.org/10.7717/peerj.4794){.btn .btn-primary} |
+| 11 | Dushoff, J., Kain, M. P. & Bolker, B. M. I can see clearly now: reinterpreting statistical significance. *Methods Ecol. Evol.* **10**, 756–759 (2019). | [Read paper](https://doi.org/10.1111/2041-210X.13159){.btn .btn-primary} |
